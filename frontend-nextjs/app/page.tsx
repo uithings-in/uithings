@@ -1,27 +1,30 @@
 import React from "react";
-import dynamic from "next/dynamic";
-import Navbar from "@/components/landing/Navbar";
-import HeroSection from "@/components/landing/HeroSection";
-import StackingProcessSection from "@/components/landing/StackingProcessSection";
-import TestimonialsSection from "@/components/landing/TestimonialsSection";
-
-const FaqSection = dynamic(() => import("@/components/landing/FaqSection"));
-const PricingSection = dynamic(() => import("@/components/landing/PricingSection"));
-const CtaAndFooterSection = dynamic(() => import("@/components/landing/CtaAndFooterSection"));
+import LandingNavbar from "@/components/landing/LandingNavbar";
+import LandingHero from "@/components/landing/LandingHero";
+import LandingProcess from "@/components/landing/LandingProcess";
+import LandingFeatures from "@/components/landing/LandingFeatures";
+import LandingTestimonials from "@/components/landing/LandingTestimonials";
+import LandingPricing from "@/components/landing/LandingPricing";
+import LandingFaq from "@/components/landing/LandingFaq";
+import LandingContribute from "@/components/landing/LandingContribute";
+import LandingFooter from "@/components/landing/LandingFooter";
 
 export default function Home() {
   return (
-    <div className="relative min-h-screen [overflow-x:clip] bg-black font-sans text-white selection:bg-[#4343D5] selection:text-white">
-      <Navbar />
+    <div className="min-h-screen bg-[#F2F4F8] font-sans text-[#111318] selection:bg-[#5848F5] selection:text-white">
+      <LandingNavbar />
 
-      <main className="relative z-10">
-        <HeroSection />
-        <StackingProcessSection />
-        <TestimonialsSection />
-        <FaqSection />
-        <PricingSection />
-        <CtaAndFooterSection />
+      <main className="bg-[#F2F4F8]">
+        <LandingHero />
+        <LandingProcess />
+        <LandingFeatures />
+        <LandingTestimonials />
+        <LandingPricing />
+        <LandingFaq />
+        <LandingContribute />
       </main>
+
+      <LandingFooter />
     </div>
   );
 }
