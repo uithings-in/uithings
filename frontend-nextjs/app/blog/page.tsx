@@ -1,14 +1,14 @@
 import React from "react";
 import Link from "next/link";
-import Navbar from "@/components/landing/Navbar";
-import CtaAndFooterSection from "@/components/landing/CtaAndFooterSection";
 import { blogArticles } from "@/lib/blogArticles";
+import LandingNavbar from "@/components/landing/LandingNavbar";
+import LandingFooter from "@/components/landing/LandingFooter";
 
 export default function BlogPage() {
   return (
     <div className="min-h-screen bg-[#070416] text-[#F7F7FD] selection:bg-[#4343D5] selection:text-white antialiased font-sans">
       {/* Existing Navbar */}
-      <Navbar />
+      <LandingNavbar solid />
 
       {/* 2. Hero Section: Giant "Articles" Heading */}
       <main className="w-full pt-16 sm:pt-24">
@@ -75,7 +75,7 @@ export default function BlogPage() {
       </main>
 
       {/* Existing Footer & CTA Section */}
-      <CtaAndFooterSection />
+      <LandingFooter />
     </div>
   );
 }

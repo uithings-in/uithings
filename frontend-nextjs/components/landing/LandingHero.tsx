@@ -11,13 +11,13 @@ export default function LandingHero() {
         src="/line-abstract.svg"
         alt=""
         aria-hidden="true"
-        className="pointer-events-none absolute -left-16 sm:-left-6 -top-8 z-0 w-[640px] sm:w-[834px] max-w-none select-none"
+        className="pointer-events-none absolute -left-16 sm:-left-6 -top-8 z-0 w-[640px] sm:w-[834px] max-w-none select-none dark:opacity-25"
       />
 
       {/* Centered Headline */}
       <div className="relative z-10 flex flex-col items-center gap-8 text-center">
         <h1
-          className="font-inter text-[40px] sm:text-[52px] md:text-[60px] font-bold leading-[1.15] md:leading-[75px] tracking-[-0.03em] text-[#121619]"
+          className="font-inter text-[40px] sm:text-[52px] md:text-[60px] font-bold leading-[1.15] md:leading-[75px] tracking-[-0.03em] text-[#121619] dark:text-[#F2F4F8]"
           style={{ fontFamily: "var(--font-inter), 'Inter', sans-serif" }}
         >
           Streamline Design with
@@ -26,7 +26,7 @@ export default function LandingHero() {
         </h1>
 
         <p
-          className="mx-auto max-w-[680px] font-inter text-[16px] sm:text-[20px] font-normal leading-[1.5] sm:leading-[30px] text-[#121619]"
+          className="mx-auto max-w-[680px] font-inter text-[16px] sm:text-[20px] font-normal leading-[1.5] sm:leading-[30px] text-[#121619] dark:text-[#F2F4F8]"
           style={{ fontFamily: "var(--font-inter), 'Inter', sans-serif" }}
         >
           Accelerate your workflow with highly adaptable, accessible and
@@ -50,24 +50,24 @@ export default function LandingHero() {
         {/* Left Copy */}
         <div className="lg:col-span-5 lg:pl-10 lg:-mt-14">
           <p
-            className="font-inter text-[20px] font-normal leading-[25px] text-[#2E3C56] mb-1.5"
+            className="font-inter text-[20px] font-normal leading-[25px] text-[#2E3C56] dark:text-[#F2F4F8]/80 mb-1.5"
             style={{ fontFamily: "var(--font-inter), 'Inter', sans-serif" }}
           >
             Individuals
           </p>
           <h2
-            className="font-inter text-[24px] font-bold leading-[36px] tracking-[-0.02em] text-[#121619] mb-3.5"
+            className="font-inter text-[24px] font-bold leading-[36px] tracking-[-0.02em] text-[#121619] dark:text-[#F2F4F8] mb-3.5"
             style={{ fontFamily: "var(--font-inter), 'Inter', sans-serif" }}
           >
             Elevate Your Creative Workflow
           </h2>
-          <ul className="space-y-2.5 font-sans text-[16px] font-normal leading-[24px] text-[#121619]">
+          <ul className="space-y-2.5 font-sans text-[16px] font-normal leading-[24px] text-[#121619] dark:text-[#F2F4F8]">
             <li className="flex items-start gap-2.5">
-              <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#121619]" />
+              <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#121619] dark:bg-[#F2F4F8]" />
               <span>Endless customization option</span>
             </li>
             <li className="flex items-start gap-2.5">
-              <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#121619]" />
+              <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#121619] dark:bg-[#F2F4F8]" />
               <span>
                 Stop starting from scratch and drag-and-drop complex, nested
                 components directly into your workspace.
@@ -82,7 +82,13 @@ export default function LandingHero() {
           <img
             src="/tab-light.svg"
             alt="UI Things Components Preview"
-            className="w-full max-w-[560px] h-auto select-none"
+            className="w-full max-w-[560px] h-auto select-none block dark:hidden"
+          />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/tab-dark.svg"
+            alt="UI Things Components Preview"
+            className="w-full max-w-[560px] h-auto select-none hidden dark:block"
           />
         </div>
       </div>

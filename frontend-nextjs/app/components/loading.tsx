@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Navbar from "../../components/landing/Navbar";
+import LandingNavbar from "../../components/landing/LandingNavbar";
 import { Search, Scaling, Frame, Crown } from "lucide-react";
 
 function SkeletonCard() {
@@ -27,8 +27,8 @@ function SkeletonCard() {
 export default function ComponentsLoading() {
   return (
     <>
-      <Navbar />
-      <div className="relative flex h-dvh pt-[60px] overflow-hidden bg-[#0d1830] font-manrope text-white">
+      <LandingNavbar solid />
+      <div className="relative flex h-[calc(100dvh-66px)] overflow-hidden bg-[#0d1830] font-manrope text-white">
         <div
           className="pointer-events-none fixed inset-0 z-0 overflow-hidden"
           style={{

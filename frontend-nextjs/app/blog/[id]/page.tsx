@@ -2,9 +2,9 @@ import React from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Calendar, Clock, ArrowLeft } from "lucide-react";
-import Navbar from "@/components/landing/Navbar";
-import CtaAndFooterSection from "@/components/landing/CtaAndFooterSection";
 import StarField from "@/components/landing/StarField";
+import LandingNavbar from "@/components/landing/LandingNavbar";
+import LandingFooter from "@/components/landing/LandingFooter";
 import {
   blogArticles,
   getArticleById,
@@ -51,7 +51,7 @@ export default async function BlogDetailPage({ params }: PageProps) {
       <StarField showShootingStars={false} className="opacity-80" />
 
       {/* Navigation */}
-      <Navbar />
+      <LandingNavbar solid />
 
       <main className="relative z-10 w-full pt-[110px] sm:pt-[130px] pb-20">
         <article className="mx-auto max-w-[840px] px-5 sm:px-8">
@@ -218,7 +218,7 @@ export default async function BlogDetailPage({ params }: PageProps) {
       </main>
 
       {/* Existing Footer & CTA */}
-      <CtaAndFooterSection />
+      <LandingFooter />
     </div>
   );
 }

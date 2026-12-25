@@ -3,8 +3,9 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArrowLeft, Loader2, LockKeyhole } from "lucide-react";
-import Navbar from "../../components/landing/Navbar";
 import { useAuth } from "../../context/AuthContext";
+import LandingNavbar from "../../components/landing/LandingNavbar";
+import LandingFooter from "../../components/landing/LandingFooter";
 import { AddComponentPanel } from "../../components/AddComponentPanel";
 
 function AuthRequiredCard({ onLogin }: { onLogin: () => void }) {
@@ -45,7 +46,7 @@ export default function AddComponentPage() {
 
   return (
     <div className="min-h-screen bg-[#FAFAFB] dark:bg-black text-slate-900 dark:text-white flex flex-col">
-      <Navbar />
+      <LandingNavbar />
 
       {!user ? (
         <AuthRequiredCard onLogin={() => setLoginModalOpen(true)} />
@@ -67,6 +68,7 @@ export default function AddComponentPage() {
           />
         </main>
       )}
+      <LandingFooter />
     </div>
   );
 }

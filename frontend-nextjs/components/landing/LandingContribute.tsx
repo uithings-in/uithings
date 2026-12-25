@@ -11,11 +11,11 @@ export default function LandingContribute() {
         src="/line-abstract.svg"
         alt=""
         aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 -top-36 z-0 w-[680px] max-w-none -translate-x-1/2 select-none"
+        className="pointer-events-none absolute left-1/2 -top-36 z-0 w-[680px] max-w-none -translate-x-1/2 select-none dark:opacity-25"
       />
 
       {/* Wireframe Upload Graphic */}
-      <div className="relative z-10 mx-auto mb-5 flex h-32 w-36 items-center justify-center">
+      <div className="relative z-10 mx-auto mb-5 flex h-32 w-36 items-center justify-center dark:invert dark:hue-rotate-180">
         <svg
           width="136"
           height="120"
@@ -136,14 +136,14 @@ export default function LandingContribute() {
 
       {/* Heading & Copy */}
       <h2
-        className="relative z-10 font-inter text-[26px] sm:text-[30px] font-bold tracking-[-0.02em] text-[#121619]"
+        className="relative z-10 font-inter text-[26px] sm:text-[30px] font-bold tracking-[-0.02em] text-[#121619] dark:text-[#F2F4F8]"
         style={{ fontFamily: "var(--font-inter), 'Inter', sans-serif" }}
       >
         Upload Your Contribution
       </h2>
 
       <p
-        className="relative z-10 mx-auto mt-3 max-w-[680px] font-inter text-[16px] sm:text-[18px] font-normal leading-[28px] text-[#121619]"
+        className="relative z-10 mx-auto mt-3 max-w-[680px] font-inter text-[16px] sm:text-[18px] font-normal leading-[28px] text-[#121619] dark:text-[#F2F4F8]"
         style={{ fontFamily: "var(--font-inter), 'Inter', sans-serif" }}
       >
         Create Once, Store Your Designs, and Reuse Them Across Your Projects and
@@ -154,7 +154,7 @@ export default function LandingContribute() {
       <div className="relative z-10 mt-7 flex justify-center">
         <Link
           href="/add-component"
-          className="inline-flex min-h-[50px] min-w-[200px] items-center justify-center gap-0 rounded-full border-2 border-[#9B8DF1] bg-[#6651EA] px-[16px] py-[16px] font-inter text-[16px] font-bold leading-[24px] text-[#FFFFFF] shadow-[0_8px_22px_rgba(102,81,234,0.28)] transition-all hover:brightness-105"
+          className="inline-flex h-[50px] w-[200px] items-center justify-center gap-0 rounded-full border-2 border-[#9B8DF1] bg-[#6651EA] p-[16px] font-inter text-[16px] font-bold leading-[24px] text-[#FFFFFF] shadow-[0_8px_22px_rgba(102,81,234,0.28)] transition-all hover:brightness-105"
           style={{ fontFamily: "var(--font-inter), 'Inter', sans-serif" }}
         >
           <span>Upload Now</span>

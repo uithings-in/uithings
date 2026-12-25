@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
+import { cookies } from "next/headers";
 import { Bricolage_Grotesque, Plus_Jakarta_Sans, Inter, Maven_Pro } from "next/font/google";
 import "./globals.css";
 import Providers from "./providers";
+import type { User } from "../lib/types";
 
 const bricolageGrotesque = Bricolage_Grotesque({
   subsets: ["latin"],
@@ -37,11 +39,22 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  let initialUser: User | null = null;
+  try {
+    const cookieStore = await cookies();
+    const rawUser = cookieStore.get("authUser")?.value;
+    if (rawUser) {
+      initialUser = JSON.parse(decodeURIComponent(rawUser)) as User;
+    }
+  } catch {
+    initialUser = null;
+  }
+
   return (
     <html
       lang="en"
@@ -70,7 +83,7 @@ export default function RootLayout({
         />
       </head>
       <body className="font-sans antialiased bg-[#FAFAFB] dark:bg-black text-slate-900 dark:text-white selection:bg-[#4343D5] selection:text-white">
-        <Providers>{children}</Providers>
+        <Providers initialUser={initialUser}>{children}</Providers>
       </body>
     </html>
   );
