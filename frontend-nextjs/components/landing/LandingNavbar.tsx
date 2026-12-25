@@ -29,8 +29,15 @@ export default function LandingNavbar({ solid = false }: { solid?: boolean }) {
         setProfileOpen(false);
       }
     }
+    function handleEscape(e: KeyboardEvent) {
+      if (e.key === "Escape") setProfileOpen(false);
+    }
     document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
+    document.addEventListener("keydown", handleEscape);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener("keydown", handleEscape);
+    };
   }, []);
 
   const useIsomorphicLayoutEffect =
@@ -45,18 +52,35 @@ export default function LandingNavbar({ solid = false }: { solid?: boolean }) {
   }, []);
 
   function toggleTheme() {
+    const root = document.documentElement;
     const nextDark = !isDark;
-    setIsDark(nextDark);
-    if (nextDark) {
-      document.documentElement.classList.add("dark");
-      document.documentElement.style.backgroundColor = "#0A0A0D";
-      document.documentElement.style.colorScheme = "dark";
-      localStorage.setItem("theme", "dark");
+
+    const applyTheme = () => {
+      setIsDark(nextDark);
+      if (nextDark) {
+        root.classList.add("dark");
+        root.style.backgroundColor = "#0A0A0D";
+        root.style.colorScheme = "dark";
+        localStorage.setItem("theme", "dark");
+      } else {
+        root.classList.remove("dark");
+        root.style.backgroundColor = "#F2F4F8";
+        root.style.colorScheme = "light";
+        localStorage.setItem("theme", "light");
+      }
+    };
+
+    const docWithTransition = document as Document & {
+      startViewTransition?: (cb: () => void) => void;
+    };
+
+    if (
+      typeof docWithTransition.startViewTransition === "function" &&
+      !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      docWithTransition.startViewTransition(applyTheme);
     } else {
-      document.documentElement.classList.remove("dark");
-      document.documentElement.style.backgroundColor = "#FAFAFB";
-      document.documentElement.style.colorScheme = "light";
-      localStorage.setItem("theme", "light");
+      applyTheme();
     }
   }
 
@@ -125,39 +149,46 @@ export default function LandingNavbar({ solid = false }: { solid?: boolean }) {
                 )}
               </button>
 
-              {profileOpen && (
-                <div className="absolute right-0 top-[calc(100%+10px)] z-[100] w-56 rounded-xl border border-black/10 dark:border-white/15 bg-white dark:bg-[#14141A] p-1.5 shadow-xl text-left">
-                  <div className="px-3 py-2 border-b border-black/5 dark:border-white/10 mb-1">
-                    <p className="truncate text-[13px] font-semibold text-[#111318] dark:text-[#F2F4F8]">
-                      {user.name || "User"}
+              <div
+                aria-hidden={!profileOpen}
+                className={`absolute right-0 top-[calc(100%+10px)] z-[100] w-56 origin-top-right rounded-xl border border-black/10 dark:border-white/15 bg-white/95 dark:bg-[#14141A]/95 backdrop-blur-md p-1.5 shadow-[0_12px_32px_rgba(15,17,21,0.12)] dark:shadow-[0_12px_32px_rgba(0,0,0,0.45)] text-left transition-all duration-100 ease-out ${
+                  profileOpen
+                    ? "opacity-100 scale-100 translate-y-0 pointer-events-auto"
+                    : "opacity-0 scale-95 -translate-y-1.5 pointer-events-none"
+                }`}
+              >
+                <div className="px-3 py-2 border-b border-black/5 dark:border-white/10 mb-1">
+                  <p className="truncate text-[13px] font-semibold text-[#111318] dark:text-[#F2F4F8]">
+                    {user.name || "User"}
+                  </p>
+                  {user.email && (
+                    <p className="truncate text-[11.5px] font-normal text-[#646A78] dark:text-[#F2F4F8]/65">
+                      {user.email}
                     </p>
-                    {user.email && (
-                      <p className="truncate text-[11.5px] font-normal text-[#646A78] dark:text-[#F2F4F8]/65">
-                        {user.email}
-                      </p>
-                    )}
-                  </div>
-                  <Link
-                    href="/dashboard"
-                    onClick={() => setProfileOpen(false)}
-                    className="flex items-center gap-2 rounded-lg px-3 py-2 text-[13px] font-medium text-[#111318] dark:text-[#F2F4F8] hover:bg-black/5 dark:hover:bg-white/10 transition-colors"
-                  >
-                    <LayoutDashboard size={14} />
-                    <span>Dashboard</span>
-                  </Link>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setProfileOpen(false);
-                      logout();
-                    }}
-                    className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-[13px] font-medium text-red-600 dark:text-red-400 hover:bg-red-500/10 transition-colors cursor-pointer"
-                  >
-                    <LogOut size={14} />
-                    <span>Logout</span>
-                  </button>
+                  )}
                 </div>
-              )}
+                <Link
+                  href="/dashboard"
+                  tabIndex={profileOpen ? 0 : -1}
+                  onClick={() => setProfileOpen(false)}
+                  className="flex items-center gap-2 rounded-lg px-3 py-2 text-[13px] font-medium text-[#111318] dark:text-[#F2F4F8] hover:bg-black/5 dark:hover:bg-white/10 transition-colors"
+                >
+                  <LayoutDashboard size={14} />
+                  <span>Dashboard</span>
+                </Link>
+                <button
+                  type="button"
+                  tabIndex={profileOpen ? 0 : -1}
+                  onClick={() => {
+                    setProfileOpen(false);
+                    logout();
+                  }}
+                  className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-[13px] font-medium text-red-600 dark:text-red-400 hover:bg-red-500/10 transition-colors cursor-pointer"
+                >
+                  <LogOut size={14} />
+                  <span>Logout</span>
+                </button>
+              </div>
             </div>
           ) : !isInitialized ? (
             <span aria-hidden="true" className="inline-block h-8 w-10" />
