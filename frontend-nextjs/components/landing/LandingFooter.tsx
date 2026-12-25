@@ -112,7 +112,7 @@ export default function LandingFooter() {
             <ul className="space-y-4">
               <li>
                 <Link
-                  href="/blog"
+                  href="/about"
                   className="hover:text-[#6651EA] transition-colors"
                 >
                   About
