@@ -1096,6 +1096,29 @@ body:has(.dashboard-container) {
   background-size: 16px 16px;
 }
 
+@keyframes landing-navbar-scroll-bg {
+  from {
+    background-color: transparent;
+    border-bottom-color: transparent;
+    box-shadow: none;
+    backdrop-filter: none;
+  }
+  to {
+    background-color: rgba(242, 244, 248, 0.9);
+    border-bottom-color: rgba(0, 0, 0, 0.06);
+    box-shadow: 0 2px 12px rgba(15, 17, 21, 0.04);
+    backdrop-filter: blur(12px);
+  }
+}
+
+@supports (animation-timeline: scroll()) {
+  .landing-navbar-scroll {
+    animation: landing-navbar-scroll-bg linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0px 16px;
+  }
+}
 
 
-
+
+

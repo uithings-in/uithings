@@ -70,7 +70,7 @@ export default function LandingProcess() {
         </svg>
 
         {/* Step 1: Browse (above left trough) */}
-        <div className="absolute left-[10%] top-[62px] w-[220px]">
+        <div className="absolute left-[10%] top-[60px] w-[220px]">
           <div className="flex items-start justify-between">
             <div>
               <h3 className="font-inter text-[20px] font-bold leading-[28px] text-[#121619]">
@@ -86,7 +86,7 @@ export default function LandingProcess() {
               1
             </span>
           </div>
-          <div className="mt-5 ml-1 inline-flex h-14 w-14 items-center justify-center rounded-2xl border-[1.5px] border-[#C7BDF8] bg-[#F1EFFE] shadow-[0_8px_20px_rgba(102,81,234,0.12)]">
+          <div className="mt-[34px] ml-1 inline-flex h-14 w-14 items-center justify-center rounded-2xl border-[1.5px] border-[#C7BDF8] bg-[#F1EFFE] shadow-[0_8px_20px_rgba(102,81,234,0.12)]">
             <Globe size={24} className="text-[#121619]" strokeWidth={1.5} />
           </div>
         </div>

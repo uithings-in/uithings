@@ -1,18 +1,18 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useLayoutEffect } from "react";
 import Link from "next/link";
 import { Menu, X, User, MoonStar, Sun } from "lucide-react";
 import { useAuth } from "../../context/AuthContext";
 
 const NAV_LINKS = [
   { label: "Components", href: "/components" },
-  { label: "Features", href: "/#features" },
+  { label: "Template", href: "/components" },
   { label: "Pricing", href: "/pricing" },
-  { label: "FAQ", href: "/faq" },
-  { label: "Docs", href: "/components" },
-  { label: "Contact", href: "/contact" },
   { label: "Blog", href: "/blog" },
+  { label: "FAQ’s", href: "/faq" },
+  { label: "Contact", href: "/contact" },
+  { label: "Docs", href: "/components" },
 ];
 
 export default function LandingNavbar() {
@@ -21,7 +21,10 @@ export default function LandingNavbar() {
   const [scrolled, setScrolled] = useState(false);
   const [isDark, setIsDark] = useState(false);
 
-  useEffect(() => {
+  const useIsomorphicLayoutEffect =
+    typeof window !== "undefined" ? useLayoutEffect : useEffect;
+
+  useIsomorphicLayoutEffect(() => {
     setIsDark(document.documentElement.classList.contains("dark"));
     const onScroll = () => setScrolled(window.scrollY > 10);
     onScroll();
@@ -47,9 +50,9 @@ export default function LandingNavbar() {
 
   return (
     <header
-      className={`sticky top-0 z-50 h-[66px] w-full transition-all duration-200 ${
+      className={`sticky top-0 z-50 h-[66px] w-full landing-navbar-scroll ${
         scrolled || mobileOpen
-          ? "bg-[#F4F5F8]/85 backdrop-blur-md border-b border-black/[0.06] shadow-[0_2px_12px_rgba(15,17,21,0.04)]"
+          ? "bg-[#F2F4F8]/90 backdrop-blur-md border-b border-black/[0.06] shadow-[0_2px_12px_rgba(15,17,21,0.04)]"
           : "bg-transparent border-b border-transparent"
       }`}
     >
@@ -62,14 +65,14 @@ export default function LandingNavbar() {
 
         {/* Center: Nav Links */}
         <nav
-          className="hidden md:flex items-center gap-7 font-inter font-medium text-[16px] leading-[24px]"
+          className="hidden md:flex items-center gap-[35px] font-inter font-medium text-[16px] leading-[24px]"
           style={{ fontFamily: "var(--font-inter), 'Inter', sans-serif" }}
         >
           {NAV_LINKS.map((item) => (
             <Link
               key={item.label}
               href={item.href}
-              className="text-[16px] font-medium leading-[24px] text-[#2A2D36] hover:text-[#5848F5] transition-colors"
+              className="text-[16px] font-medium leading-[24px] text-[#0A0A0D] hover:text-[#5848F5] transition-colors"
             >
               {item.label}
             </Link>

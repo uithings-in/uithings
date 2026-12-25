@@ -1,5 +1,6 @@
 import React from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { Quote } from "lucide-react";
 
 const TESTIMONIALS = [
@@ -9,8 +10,8 @@ const TESTIMONIALS = [
       "Compliment interested discretion estimating on stimulated apartments oh.",
     featured: false,
     offsetClass: "lg:ml-14",
-    initials: "MW",
-    avatarBg: "from-[#F59E0B] to-[#EF4444]",
+    avatar:
+      "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
   },
   {
     name: "Elizabeth Jeff",
@@ -18,8 +19,8 @@ const TESTIMONIALS = [
       "Dear so sing when in find read of call. As distrusts behaviour abilities defective is.",
     featured: true,
     offsetClass: "lg:mr-14",
-    initials: "EJ",
-    avatarBg: "from-[#5848F5] to-[#8B5CF6]",
+    avatar:
+      "https://images.unsplash.com/photo-1620770175211-08191dfcf05b?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
   },
   {
     name: "Emily Thomas",
@@ -27,8 +28,8 @@ const TESTIMONIALS = [
       "Never at water me might. On formed merits hunted unable merely by....",
     featured: false,
     offsetClass: "lg:ml-14",
-    initials: "ET",
-    avatarBg: "from-[#10B981] to-[#0EA5E9]",
+    avatar:
+      "https://images.unsplash.com/photo-1453396450673-3fe83d2db2c4?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
   },
 ];
 
@@ -111,10 +112,12 @@ export default function LandingTestimonials() {
             >
               {/* Avatar */}
               <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-full bg-[#E5E7EB]">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src="/landing/avatar.png"
+                <Image
+                  src={item.avatar}
                   alt={item.name}
+                  width={48}
+                  height={48}
+                  sizes="48px"
                   className="h-full w-full object-cover"
                 />
               </div>

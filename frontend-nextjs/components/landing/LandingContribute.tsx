@@ -154,7 +154,7 @@ export default function LandingContribute() {
       <div className="relative z-10 mt-7 flex justify-center">
         <Link
           href="/add-component"
-          className="inline-flex min-h-[50px] min-w-[200px] items-center justify-center gap-0 rounded-full border-2 border-[#9B8DF1] bg-[#6651EA] px-[16px] py-[16px] font-inter text-[16px] font-bold leading-[24px] text-[#FFFFFF] shadow-[0_8px_22px_rgba(102,81,234,0.28)] transition-all hover:brightness-105"
+          className="inline-flex h-[50px] w-[200px] items-center justify-center gap-0 rounded-full border-2 border-[#9B8DF1] bg-[#6651EA] p-[16px] font-inter text-[16px] font-bold leading-[24px] text-[#FFFFFF] shadow-[0_8px_22px_rgba(102,81,234,0.28)] transition-all hover:brightness-105"
           style={{ fontFamily: "var(--font-inter), 'Inter', sans-serif" }}
         >
           <span>Upload Now</span>
