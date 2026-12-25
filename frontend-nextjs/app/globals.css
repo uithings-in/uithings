@@ -1116,6 +1116,25 @@ body:has(.dashboard-container) {
     animation-timeline: scroll(root);
     animation-range: 0px 16px;
   }
+
+  .dark .landing-navbar-scroll {
+    animation-name: landing-navbar-scroll-bg-dark;
+  }
+}
+
+@keyframes landing-navbar-scroll-bg-dark {
+  from {
+    background-color: transparent;
+    border-bottom-color: transparent;
+    box-shadow: none;
+    backdrop-filter: none;
+  }
+  to {
+    background-color: rgba(10, 10, 13, 0.9);
+    border-bottom-color: rgba(255, 255, 255, 0.08);
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+    backdrop-filter: blur(12px);
+  }
 }
 
 

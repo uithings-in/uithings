@@ -39,14 +39,14 @@ export default function LandingTestimonials() {
       {/* Centered Header */}
       <div className="flex flex-col items-center gap-[18px] text-center">
         <span
-          className="inline-flex min-h-[33px] items-center justify-center rounded-full border border-[#2E3C56] bg-transparent px-5 py-[5px] font-inter text-[14px] font-normal leading-[21px] text-[#121619]"
+          className="inline-flex min-h-[33px] items-center justify-center rounded-full border border-[#2E3C56] dark:border-[#F2F4F8]/35 bg-transparent px-5 py-[5px] font-inter text-[14px] font-normal leading-[21px] text-[#121619] dark:text-[#F2F4F8]"
           style={{ fontFamily: "var(--font-inter), 'Inter', sans-serif" }}
         >
           Review
         </span>
 
         <h2
-          className="font-inter text-[32px] sm:text-[48px] font-bold leading-[1.15] sm:leading-[60px] tracking-[-0.03em] text-[#121619]"
+          className="font-inter text-[32px] sm:text-[48px] font-bold leading-[1.15] sm:leading-[60px] tracking-[-0.03em] text-[#121619] dark:text-[#F2F4F8]"
           style={{ fontFamily: "var(--font-inter), 'Inter', sans-serif" }}
         >
           Trusted by teams who
@@ -55,7 +55,7 @@ export default function LandingTestimonials() {
         </h2>
 
         <p
-          className="mx-auto max-w-[600px] font-inter text-[16px] sm:text-[20px] font-normal leading-[1.5] sm:leading-[30px] text-[#121619]"
+          className="mx-auto max-w-[600px] font-inter text-[16px] sm:text-[20px] font-normal leading-[1.5] sm:leading-[30px] text-[#121619] dark:text-[#F2F4F8]"
           style={{ fontFamily: "var(--font-inter), 'Inter', sans-serif" }}
         >
           From solo designers to growing product teams people
@@ -69,7 +69,7 @@ export default function LandingTestimonials() {
         {/* Left Copy */}
         <div className="lg:col-span-5">
           <h3
-            className="font-inter text-[24px] font-semibold leading-[36px] tracking-[-0.02em] text-[#121619]"
+            className="font-inter text-[24px] font-semibold leading-[36px] tracking-[-0.02em] text-[#121619] dark:text-[#F2F4F8]"
             style={{ fontFamily: "var(--font-inter), 'Inter', sans-serif" }}
           >
             What Our
@@ -78,7 +78,7 @@ export default function LandingTestimonials() {
           </h3>
 
           <p
-            className="mt-4 font-inter text-[14px] font-normal leading-[21px] text-[#121619] max-w-[340px]"
+            className="mt-4 font-inter text-[14px] font-normal leading-[21px] text-[#121619] dark:text-[#F2F4F8]/80 max-w-[340px]"
             style={{ fontFamily: "var(--font-inter), 'Inter', sans-serif" }}
           >
             Relation so in confined smallest children unpacked delicate. Why sir
@@ -89,7 +89,7 @@ export default function LandingTestimonials() {
           <div className="mt-6">
             <Link
               href="/contact"
-              className="inline-flex items-center justify-center rounded-full border border-[#6651EA]/60 px-10 py-2.5 font-inter text-[14px] font-normal leading-[21px] text-[#121619] transition-colors hover:bg-[#6651EA] hover:text-white"
+              className="inline-flex items-center justify-center rounded-full border border-[#6651EA]/60 px-10 py-2.5 font-inter text-[14px] font-normal leading-[21px] text-[#121619] dark:text-[#F2F4F8] transition-colors hover:bg-[#6651EA] hover:text-white"
               style={{ fontFamily: "var(--font-inter), 'Inter', sans-serif" }}
             >
               Know more...
@@ -102,16 +102,16 @@ export default function LandingTestimonials() {
           {TESTIMONIALS.map((item) => (
             <div
               key={item.name}
-              className={`relative flex items-center gap-4 rounded-xl bg-white p-5 border transition-shadow ${
+              className={`relative flex items-center gap-4 rounded-xl bg-white dark:bg-[#14141A] p-5 border transition-shadow ${
                 item.offsetClass
               } ${
                 item.featured
-                  ? "border-[#ECEEF4] border-l-[5px] border-l-[#4F46E5] shadow-[0_12px_32px_rgba(79,70,229,0.08)]"
-                  : "border-[#ECEEF4] shadow-[0_4px_20px_rgba(15,17,21,0.03)]"
+                  ? "border-[#ECEEF4] dark:border-white/10 border-l-[5px] border-l-[#4F46E5] dark:border-l-[#6651EA] shadow-[0_12px_32px_rgba(79,70,229,0.08)]"
+                  : "border-[#ECEEF4] dark:border-white/10 shadow-[0_4px_20px_rgba(15,17,21,0.03)]"
               }`}
             >
               {/* Avatar */}
-              <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-full bg-[#E5E7EB]">
+              <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-full bg-[#E5E7EB] dark:bg-white/10">
                 <Image
                   src={item.avatar}
                   alt={item.name}
@@ -125,7 +125,7 @@ export default function LandingTestimonials() {
               {/* Content */}
               <div className="min-w-0 flex-1 pr-6">
                 <h4
-                  className="font-inter text-[15px] font-semibold text-[#121619]"
+                  className="font-inter text-[15px] font-semibold text-[#121619] dark:text-[#F2F4F8]"
                   style={{
                     fontFamily: "var(--font-inter), 'Inter', sans-serif",
                   }}
@@ -133,7 +133,7 @@ export default function LandingTestimonials() {
                   {item.name}
                 </h4>
                 <p
-                  className="mt-1 font-inter text-[13px] font-normal leading-[19px] text-[#121619]/80"
+                  className="mt-1 font-inter text-[13px] font-normal leading-[19px] text-[#121619]/80 dark:text-[#F2F4F8]/80"
                   style={{
                     fontFamily: "var(--font-inter), 'Inter', sans-serif",
                   }}

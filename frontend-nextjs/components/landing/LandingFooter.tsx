@@ -20,7 +20,7 @@ export default function LandingFooter() {
   }
 
   return (
-    <footer className="bg-[#F2F4F8] pt-16 pb-10">
+    <footer className="bg-[#F2F4F8] dark:bg-[#0A0A0D] pt-16 pb-10">
       <div className="mx-auto max-w-[1140px] px-6">
         {/* Top Row */}
         <div className="grid grid-cols-1 gap-12 pb-14 lg:grid-cols-12">
@@ -31,12 +31,12 @@ export default function LandingFooter() {
               <img
                 src="/assets/logo.svg?v=2"
                 alt="uithings"
-                className="h-7 w-auto"
+                className="h-7 w-auto dark:invert"
               />
             </Link>
 
             <p
-              className="font-inter text-[16px] font-normal leading-[24px] text-[#0A0A0D] mb-3"
+              className="font-inter text-[16px] font-normal leading-[24px] text-[#0A0A0D] dark:text-[#F2F4F8] mb-3"
               style={{ fontFamily: "var(--font-inter), 'Inter', sans-serif" }}
             >
               Get monthly newsletter
@@ -44,7 +44,7 @@ export default function LandingFooter() {
 
             <form
               onSubmit={handleSubscribe}
-              className="flex max-w-[360px] items-center rounded-full border border-[#1D2535] bg-transparent p-1 pl-5 focus-within:border-[#6651EA]"
+              className="flex max-w-[360px] items-center rounded-full border border-[#1D2535] dark:border-white/25 bg-transparent p-1 pl-5 focus-within:border-[#6651EA]"
             >
               <input
                 type="email"
@@ -55,7 +55,7 @@ export default function LandingFooter() {
                   if (subscribed) setSubscribed(false);
                 }}
                 placeholder="Enter your email..."
-                className="min-w-0 flex-1 bg-transparent font-inter text-[13px] text-[#121619] placeholder:text-[#9CA3AF] focus:outline-none"
+                className="min-w-0 flex-1 bg-transparent font-inter text-[13px] text-[#121619] dark:text-[#F2F4F8] placeholder:text-[#9CA3AF] dark:placeholder:text-[#F2F4F8]/50 focus:outline-none"
                 style={{
                   fontFamily: "var(--font-inter), 'Inter', sans-serif",
                 }}
@@ -74,7 +74,7 @@ export default function LandingFooter() {
 
           {/* Right: 3 Link Columns */}
           <div
-            className="lg:col-span-7 grid grid-cols-3 gap-8 font-inter text-[16px] font-normal leading-[24px] text-[#0A0A0D]"
+            className="lg:col-span-7 grid grid-cols-3 gap-8 font-inter text-[16px] font-normal leading-[24px] text-[#0A0A0D] dark:text-[#F2F4F8]"
             style={{ fontFamily: "var(--font-inter), 'Inter', sans-serif" }}
           >
             <ul className="space-y-4">
@@ -183,10 +183,10 @@ export default function LandingFooter() {
 
         {/* Bottom Row */}
         <div
-          className="pt-4 flex flex-col sm:flex-row items-center justify-between gap-4 font-inter text-[16px] font-normal leading-[24px] text-[#0A0A0D]"
+          className="pt-4 flex flex-col sm:flex-row items-center justify-between gap-4 font-inter text-[16px] font-normal leading-[24px] text-[#0A0A0D] dark:text-[#F2F4F8]"
           style={{ fontFamily: "var(--font-inter), 'Inter', sans-serif" }}
         >
-          <p className="text-[16px] font-normal leading-[24px] text-[#0A0A0D]">
+          <p className="text-[16px] font-normal leading-[24px] text-[#0A0A0D] dark:text-[#F2F4F8]">
             &copy; 2026 uithings. All rights reserved
           </p>
 
@@ -244,7 +244,7 @@ export default function LandingFooter() {
           <button
             type="button"
             onClick={scrollToTop}
-            className="inline-flex items-center gap-1.5 font-inter text-[16px] font-normal leading-[24px] text-[#0A0A0D] hover:text-[#6651EA] transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 font-inter text-[16px] font-normal leading-[24px] text-[#0A0A0D] dark:text-[#F2F4F8] hover:text-[#6651EA] dark:hover:text-[#818CF8] transition-colors cursor-pointer"
           >
             <span>Back to top</span>
             <ChevronUp size={16} strokeWidth={1.8} />

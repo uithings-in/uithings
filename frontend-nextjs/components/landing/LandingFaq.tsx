@@ -36,7 +36,7 @@ export default function LandingFaq() {
         {/* Left Column */}
         <div className="lg:col-span-5">
           <h2
-            className="font-inter text-[32px] sm:text-[38px] font-bold leading-[1.15] tracking-[-0.02em] text-[#121619]"
+            className="font-inter text-[32px] sm:text-[38px] font-bold leading-[1.15] tracking-[-0.02em] text-[#121619] dark:text-[#F2F4F8]"
             style={{ fontFamily: "var(--font-inter), 'Inter', sans-serif" }}
           >
             Any questions?
@@ -45,7 +45,7 @@ export default function LandingFaq() {
           </h2>
 
           <p
-            className="mt-5 max-w-[380px] font-inter text-[15px] font-normal leading-[24px] text-[#2A2D36]"
+            className="mt-5 max-w-[380px] font-inter text-[15px] font-normal leading-[24px] text-[#2A2D36] dark:text-[#F2F4F8]/80"
             style={{ fontFamily: "var(--font-inter), 'Inter', sans-serif" }}
           >
             From pricing to features — here are the answers to common questions
@@ -54,7 +54,7 @@ export default function LandingFaq() {
 
           <Link
             href="/faq"
-            className="mt-7 inline-flex items-center gap-2 font-inter text-[14px] font-semibold text-[#1D4ED8] hover:underline"
+            className="mt-7 inline-flex items-center gap-2 font-inter text-[14px] font-semibold text-[#1D4ED8] dark:text-[#818CF8] hover:underline"
             style={{ fontFamily: "var(--font-inter), 'Inter', sans-serif" }}
           >
             <span>More FAQs</span>
@@ -63,7 +63,7 @@ export default function LandingFaq() {
         </div>
 
         {/* Right Column Accordion */}
-        <div className="lg:col-span-7 divide-y divide-[#475569]/60 border-b border-[#475569]/60">
+        <div className="lg:col-span-7 divide-y divide-[#475569]/60 dark:divide-white/15 border-b border-[#475569]/60 dark:border-white/15">
           {FAQS.map((faq, idx) => {
             const isOpen = openIndex === idx;
             return (
@@ -75,21 +75,21 @@ export default function LandingFaq() {
                   aria-expanded={isOpen}
                 >
                   <span
-                    className="font-inter text-[17px] font-semibold text-[#121619]"
+                    className="font-inter text-[17px] font-semibold text-[#121619] dark:text-[#F2F4F8]"
                     style={{
                       fontFamily: "var(--font-inter), 'Inter', sans-serif",
                     }}
                   >
                     {faq.question}
                   </span>
-                  <span className="shrink-0 text-[#121619]">
+                  <span className="shrink-0 text-[#121619] dark:text-[#F2F4F8]">
                     {isOpen ? <Minus size={16} /> : <Plus size={16} />}
                   </span>
                 </button>
 
                 {isOpen && (
                   <p
-                    className="mt-4 pr-8 font-inter text-[14px] font-normal leading-[22px] text-[#2A2D36]"
+                    className="mt-4 pr-8 font-inter text-[14px] font-normal leading-[22px] text-[#2A2D36] dark:text-[#F2F4F8]/80"
                     style={{
                       fontFamily: "var(--font-inter), 'Inter', sans-serif",
                     }}
