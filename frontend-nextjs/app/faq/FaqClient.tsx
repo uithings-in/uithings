@@ -3,9 +3,9 @@
 import React, { useState, useMemo } from "react";
 import Link from "next/link";
 import { Plus, Search, MessageSquare, ArrowRight } from "lucide-react";
-import Navbar from "@/components/landing/Navbar";
-import CtaAndFooterSection from "@/components/landing/CtaAndFooterSection";
 import StarField from "@/components/landing/StarField";
+import LandingNavbar from "@/components/landing/LandingNavbar";
+import LandingFooter from "@/components/landing/LandingFooter";
 
 interface FaqItem {
   category:
@@ -272,7 +272,7 @@ export default function FaqClient() {
       <StarField showShootingStars={false} className="opacity-80" />
 
       {/* Navigation */}
-      <Navbar />
+      <LandingNavbar solid />
 
       {/* FAQ Main Content */}
       <main className="relative z-10 w-full px-5 pb-20 pt-[120px] sm:px-8 sm:pt-[140px] lg:pb-28">
@@ -446,7 +446,7 @@ export default function FaqClient() {
       </main>
 
       {/* Existing Footer & CTA Section (Seamlessly blended background) */}
-      <CtaAndFooterSection />
+      <LandingFooter />
     </div>
   );
 }

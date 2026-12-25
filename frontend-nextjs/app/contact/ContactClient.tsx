@@ -1,9 +1,9 @@
 "use client";
 
 import React, { useState, useEffect, FormEvent } from "react";
-import Navbar from "@/components/landing/Navbar";
-import CtaAndFooterSection from "@/components/landing/CtaAndFooterSection";
 import StarField from "@/components/landing/StarField";
+import LandingNavbar from "@/components/landing/LandingNavbar";
+import LandingFooter from "@/components/landing/LandingFooter";
 import { contactApi } from "@/api/contact";
 import { useAuth } from "@/context/AuthContext";
 import {
@@ -110,7 +110,7 @@ export default function ContactClient() {
       <StarField showShootingStars={false} className="opacity-80" />
 
       {/* Navigation */}
-      <Navbar />
+      <LandingNavbar solid />
 
       {/* Main Section */}
       <main className="relative z-10 w-full px-5 pt-[120px] pb-4 sm:px-8 sm:pt-[150px] sm:pb-6">
@@ -332,7 +332,7 @@ export default function ContactClient() {
         </div>
       </main>
 
-      <CtaAndFooterSection blendTop />
+      <LandingFooter />
     </div>
   );
 }

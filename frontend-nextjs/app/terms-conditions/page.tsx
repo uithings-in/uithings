@@ -2,12 +2,13 @@
 
 import { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
+import LandingNavbar from "@/components/landing/LandingNavbar";
+import LandingFooter from "@/components/landing/LandingFooter";
 import { Check, ArrowRight, Shield, Lock, FileText, ChevronRight, Zap, Crown, User, RefreshCw, Scale } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import { useAuth } from "../../context/AuthContext";
 import { plansApi } from "../../api/plans";
 import { paymentsApi } from "../../api/payments";
-import Navbar from "@/components/landing/Navbar";
 
 declare global {
   interface Window {
@@ -302,8 +303,9 @@ export default function TermsConditionsPage() {
   ];
 
   return (
-    <main className="w-full bg-[#fcfdfa] text-[#111111] font-sans pt-[60px]">
-      <Navbar />
+    <>
+      <LandingNavbar />
+      <main className="w-full bg-[#fcfdfa] text-[#111111] font-sans">
       {/* Main Content Layout Container */}
       <div className="w-full max-w-[1344px] mx-auto bg-white border-x border-[#e5e7eb] grid lg:grid-cols-[280px_1fr] items-start relative">
         {/* Sticky Table of Contents Sidebar */}
@@ -598,5 +600,7 @@ export default function TermsConditionsPage() {
         </div>
       </section>
     </main>
+    <LandingFooter />
+    </>
   );
 }

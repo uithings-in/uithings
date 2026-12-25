@@ -48,17 +48,23 @@ const PLANS = [
   },
 ];
 
-export default function LandingPricing() {
+export default function LandingPricing({
+  showBadge = true,
+}: {
+  showBadge?: boolean;
+}) {
   return (
     <section className="mx-auto max-w-[1040px] px-6 py-20">
       {/* Header */}
       <div className="flex flex-col items-center gap-4 text-center">
-        <span
-          className="inline-flex min-h-[33px] min-w-[98px] items-center justify-center gap-[10px] rounded-full border border-[#2E3C56] bg-transparent px-2.5 py-[5px] font-inter text-[14px] font-normal leading-[21px] text-[#0A0A0D]"
-          style={{ fontFamily: "var(--font-inter), 'Inter', sans-serif" }}
-        >
-          Price Plans
-        </span>
+        {showBadge && (
+          <span
+            className="inline-flex min-h-[33px] min-w-[98px] items-center justify-center gap-[10px] rounded-full border border-[#2E3C56] bg-transparent px-2.5 py-[5px] font-inter text-[14px] font-normal leading-[21px] text-[#0A0A0D]"
+            style={{ fontFamily: "var(--font-inter), 'Inter', sans-serif" }}
+          >
+            Price Plans
+          </span>
+        )}
 
         <h2
           className="font-inter text-[32px] sm:text-[48px] font-bold leading-[1.15] sm:leading-[60px] tracking-[-0.03em] text-[#0A0A0D]"

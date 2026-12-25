@@ -15,7 +15,7 @@ const NAV_LINKS = [
   { label: "Docs", href: "/components" },
 ];
 
-export default function LandingNavbar() {
+export default function LandingNavbar({ solid = false }: { solid?: boolean }) {
   const { user, logout } = useAuth();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -50,9 +50,9 @@ export default function LandingNavbar() {
 
   return (
     <header
-      className={`sticky top-0 z-50 h-[66px] w-full landing-navbar-scroll ${
-        scrolled || mobileOpen
-          ? "bg-[#F2F4F8]/90 backdrop-blur-md border-b border-black/[0.06] shadow-[0_2px_12px_rgba(15,17,21,0.04)]"
+      className={`sticky top-0 z-50 h-[66px] w-full ${solid ? "" : "landing-navbar-scroll"} ${
+        solid || scrolled || mobileOpen
+          ? "bg-[#F2F4F8]/95 backdrop-blur-md border-b border-black/[0.06] shadow-[0_2px_12px_rgba(15,17,21,0.04)]"
           : "bg-transparent border-b border-transparent"
       }`}
     >

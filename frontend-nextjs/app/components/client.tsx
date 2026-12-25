@@ -22,8 +22,8 @@ import type {
   PaginatedComponentResponse,
   ComponentItem,
 } from "../../lib/types";
-import Navbar from "../../components/landing/Navbar";
 import { useAuth } from "../../context/AuthContext";
+import LandingNavbar from "../../components/landing/LandingNavbar";
 import {
   SubscriptionCard,
   SubscriptionCardSkeleton,
@@ -1367,8 +1367,8 @@ export default function ComponentsClient({
 
   return (
     <>
-      <Navbar />
-      <div className="relative flex h-dvh pt-[60px] overflow-hidden bg-[#0d1830] font-manrope text-white">
+      <LandingNavbar solid />
+      <div className="relative flex h-[calc(100dvh-66px)] overflow-hidden bg-[#0d1830] font-manrope text-white">
         <div
           className="pointer-events-none fixed inset-0 z-0 overflow-hidden"
           style={{
