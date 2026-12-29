@@ -52,25 +52,32 @@ export default function ContactFormSection() {
   }
 
   return (
-    <section className="relative mx-auto max-w-[1040px] px-6 pt-12 pb-16 sm:pt-16 sm:pb-20">
+    <section className="relative mx-auto max-w-[1040px] px-6 pt-8 pb-16 sm:pt-10 sm:pb-20">
       {/* Background Line Abstract */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src="/line-abstract.svg"
         alt=""
         aria-hidden="true"
-        className="pointer-events-none absolute -left-10 -top-6 z-0 w-[640px] sm:w-[760px] max-w-none select-none dark:opacity-25"
+        className="pointer-events-none absolute -left-10 -top-6 z-0 w-[640px] sm:w-[760px] max-w-none select-none dark:invert dark:opacity-50"
       />
 
       {/* Top Centered Header */}
-      <div className="relative z-10 text-center">
+      <div className="relative z-10 flex flex-col items-center gap-2 text-center">
         <div className="inline-flex items-center gap-1.5 font-inter text-[13px] font-medium text-[#121619] dark:text-[#F2F4F8]">
           <Sparkles size={14} className="text-[#6651EA]" />
           <span>Contact Us</span>
         </div>
 
+        <h1
+          className="font-inter text-[40px] sm:text-[60px] font-bold leading-[1.15] sm:leading-[74px] tracking-[-0.03em] text-[#0A0A0D] dark:text-[#F2F4F8]"
+          style={{ fontFamily: "var(--font-inter), 'Inter', sans-serif" }}
+        >
+          Get in - touch with us
+        </h1>
+
         <p
-          className="mx-auto mt-10 max-w-[600px] font-inter text-[18px] sm:text-[20px] font-normal leading-[30px] text-[#2A2D36] dark:text-[#F2F4F8]"
+          className="mx-auto max-w-[600px] font-inter text-[18px] sm:text-[20px] font-normal leading-[30px] text-[#2A2D36] dark:text-[#F2F4F8]"
           style={{ fontFamily: "var(--font-inter), 'Inter', sans-serif" }}
         >
           We&rsquo;re here to help with any questions, account support, or
@@ -82,14 +89,14 @@ export default function ContactFormSection() {
       <div className="relative z-10 mx-auto mt-16 grid max-w-[960px] grid-cols-1 items-start gap-12 lg:grid-cols-12">
         {/* Left: What will be next step? */}
         <div className="lg:col-span-5 lg:pt-16">
-          <h1
+          <h2
             className="font-inter text-[30px] sm:text-[34px] font-bold leading-[1.18] tracking-[-0.02em] text-[#121619] dark:text-[#F2F4F8]"
             style={{ fontFamily: "var(--font-inter), 'Inter', sans-serif" }}
           >
             What will
             <br />
             be next step?
-          </h1>
+          </h2>
 
           <p
             className="mt-3 max-w-[300px] font-inter text-[14px] font-normal leading-[22px] text-[#4B5563] dark:text-[#F2F4F8]/80"
