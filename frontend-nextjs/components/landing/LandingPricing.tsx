@@ -60,7 +60,11 @@ export default function LandingPricing({
       }`}
     >
       {/* Header */}
-      <div className="relative z-10 flex flex-col items-center gap-4 text-center">
+      <div
+        className={`relative z-10 flex flex-col items-center gap-4 text-center ${
+          showBadge ? "" : "pt-2 pb-10"
+        }`}
+      >
         {showBadge ? (
           <span
             className="inline-flex min-h-[33px] min-w-[98px] items-center justify-center gap-[10px] rounded-full border border-[#2E3C56] dark:border-[#F2F4F8]/35 bg-transparent px-2.5 py-[5px] font-inter text-[14px] font-normal leading-[21px] text-[#0A0A0D] dark:text-[#F2F4F8]"

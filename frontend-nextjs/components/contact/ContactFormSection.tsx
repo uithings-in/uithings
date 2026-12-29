@@ -63,7 +63,7 @@ export default function ContactFormSection() {
       />
 
       {/* Top Centered Header */}
-      <div className="relative z-10 flex flex-col items-center gap-2 text-center">
+      <div className="relative z-10 flex flex-col items-center gap-2 pt-2 pb-10 text-center">
         <div className="inline-flex items-center gap-1.5 font-inter text-[13px] font-medium text-[#121619] dark:text-[#F2F4F8]">
           <Sparkles size={14} className="text-[#6651EA]" />
           <span>Contact Us</span>
