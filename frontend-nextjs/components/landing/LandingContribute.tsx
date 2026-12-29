@@ -11,7 +11,7 @@ export default function LandingContribute() {
         src="/line-abstract.svg"
         alt=""
         aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 -top-36 z-0 w-[680px] max-w-none -translate-x-1/2 select-none dark:opacity-25"
+        className="pointer-events-none absolute left-1/2 -top-36 z-0 w-[680px] max-w-none -translate-x-1/2 select-none dark:invert dark:opacity-50"
       />
 
       {/* Wireframe Upload Graphic */}

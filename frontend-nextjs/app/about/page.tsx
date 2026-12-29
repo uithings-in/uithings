@@ -10,18 +10,18 @@ export default function AboutPage() {
       <LandingNavbar />
 
       <main className="bg-[#F2F4F8] dark:bg-[#0A0A0D]">
-        <section className="relative mx-auto max-w-[1040px] px-6 pt-12 pb-16 sm:pt-16 sm:pb-20">
+        <section className="relative mx-auto max-w-[1040px] px-6 pt-8 pb-16 sm:pt-10 sm:pb-20">
           {/* Background Line Abstract */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src="/line-abstract.svg"
             alt=""
             aria-hidden="true"
-            className="pointer-events-none absolute -left-10 -top-6 z-0 w-[640px] sm:w-[760px] max-w-none select-none dark:opacity-25"
+            className="pointer-events-none absolute -left-10 -top-6 z-0 w-[640px] sm:w-[760px] max-w-none select-none dark:invert dark:opacity-50"
           />
 
           {/* Centered Header */}
-          <div className="relative z-10 text-center">
+          <div className="relative z-10 pt-2 pb-10 text-center">
             <div className="inline-flex items-center gap-1.5 font-inter text-[13px] font-medium text-[#121619] dark:text-[#F2F4F8]">
               <Sparkles size={14} className="text-[#6651EA]" />
               <span>About Us</span>

@@ -4,14 +4,14 @@ import { ArrowDownToLine } from "lucide-react";
 
 export default function LandingHero() {
   return (
-    <section className="relative mx-auto max-w-[1140px] px-6 pt-14 pb-0 sm:pt-20 sm:pb-0">
+    <section className="relative mx-auto max-w-[1140px] px-6 pt-8 pb-0 sm:pt-10 sm:pb-0">
       {/* Background Line Abstract */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src="/line-abstract.svg"
         alt=""
         aria-hidden="true"
-        className="pointer-events-none absolute -left-16 sm:-left-6 -top-8 z-0 w-[640px] sm:w-[834px] max-w-none select-none dark:opacity-25"
+        className="pointer-events-none absolute -left-16 sm:-left-6 -top-8 z-0 w-[640px] sm:w-[834px] max-w-none select-none dark:invert dark:opacity-50"
       />
 
       {/* Centered Headline */}

@@ -1,6 +1,6 @@
 import React from "react";
 import Link from "next/link";
-import { Check, Info } from "lucide-react";
+import { Check, Info, Sparkles } from "lucide-react";
 
 const PLANS = [
   {
@@ -54,16 +54,29 @@ export default function LandingPricing({
   showBadge?: boolean;
 }) {
   return (
-    <section className="mx-auto max-w-[1040px] px-6 py-20">
+    <section
+      className={`relative mx-auto max-w-[1040px] px-6 ${
+        showBadge ? "py-20" : "pt-8 pb-20 sm:pt-10"
+      }`}
+    >
       {/* Header */}
-      <div className="flex flex-col items-center gap-4 text-center">
-        {showBadge && (
+      <div
+        className={`relative z-10 flex flex-col items-center gap-4 text-center ${
+          showBadge ? "" : "pt-2 pb-10"
+        }`}
+      >
+        {showBadge ? (
           <span
             className="inline-flex min-h-[33px] min-w-[98px] items-center justify-center gap-[10px] rounded-full border border-[#2E3C56] dark:border-[#F2F4F8]/35 bg-transparent px-2.5 py-[5px] font-inter text-[14px] font-normal leading-[21px] text-[#0A0A0D] dark:text-[#F2F4F8]"
             style={{ fontFamily: "var(--font-inter), 'Inter', sans-serif" }}
           >
             Price Plans
           </span>
+        ) : (
+          <div className="inline-flex items-center gap-1.5 font-inter text-[13px] font-medium text-[#121619] dark:text-[#F2F4F8]">
+            <Sparkles size={14} className="text-[#6651EA]" />
+            <span>Pricing</span>
+          </div>
         )}
 
         <h2
@@ -83,7 +96,7 @@ export default function LandingPricing({
       </div>
 
       {/* 3-Column Pricing Cards */}
-      <div className="mx-auto mt-14 grid max-w-[1000px] grid-cols-1 items-center gap-6 md:grid-cols-3">
+      <div className="relative z-10 mx-auto mt-14 grid max-w-[1000px] grid-cols-1 items-center gap-6 md:grid-cols-3">
         {PLANS.map((plan) =>
           plan.featured ? (
             <div
