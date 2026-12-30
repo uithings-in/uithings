@@ -15,7 +15,13 @@ const NAV_LINKS = [
   { label: "Docs", href: "/components" },
 ];
 
-export default function LandingNavbar({ solid = false }: { solid?: boolean }) {
+export default function LandingNavbar({
+  solid = false,
+  noShadow = false,
+}: {
+  solid?: boolean;
+  noShadow?: boolean;
+}) {
   const { user, isInitialized, logout, setLoginModalOpen } = useAuth();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [profileOpen, setProfileOpen] = useState(false);
@@ -86,9 +92,13 @@ export default function LandingNavbar({ solid = false }: { solid?: boolean }) {
 
   return (
     <header
-      className={`sticky top-0 z-50 h-[66px] w-full ${solid ? "" : "landing-navbar-scroll"} ${
+      className={`sticky top-0 z-50 h-[66px] w-full ${
+        solid ? "" : `landing-navbar-scroll${noShadow ? " landing-navbar-no-shadow" : ""}`
+      } ${
         solid || scrolled || mobileOpen
-          ? "bg-[#F2F4F8]/95 dark:bg-[#0A0A0D]/95 backdrop-blur-md border-b border-black/[0.06] dark:border-white/[0.08] shadow-[0_2px_12px_rgba(15,17,21,0.04)] dark:shadow-[0_2px_12px_rgba(0,0,0,0.35)]"
+          ? noShadow
+            ? "bg-[#F2F4F8]/95 dark:bg-[#0A0A0D]/95 backdrop-blur-md border-b border-transparent"
+            : "bg-[#F2F4F8]/95 dark:bg-[#0A0A0D]/95 backdrop-blur-md border-b border-black/[0.06] dark:border-white/[0.08] shadow-[0_2px_12px_rgba(15,17,21,0.04)] dark:shadow-[0_2px_12px_rgba(0,0,0,0.35)]"
           : "bg-transparent border-b border-transparent"
       }`}
     >

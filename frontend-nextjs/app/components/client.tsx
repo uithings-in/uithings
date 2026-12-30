@@ -44,9 +44,10 @@ import {
   Sparkles,
   Clock,
   Tag,
+  LayoutGrid,
 } from "lucide-react";
 
-// ── icons (inline SVGs to avoid extra deps) ──────────────────────────────────
+// â”€â”€ icons (inline SVGs to avoid extra deps) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 function IconGrid() {
   return (
     <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
@@ -88,7 +89,7 @@ function IconX() {
     </svg>
   );
 }
-// ── constants ─────────────────────────────────────────────────────────────────
+// â”€â”€ constants â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 // CATEGORIES are now loaded dynamically from the backend
 
@@ -131,7 +132,7 @@ function Toast({ message, onClose }: { message: string; onClose: () => void }) {
   );
 }
 
-// ── SkeletonCard ──────────────────────────────────────────────────────────────
+// â”€â”€ SkeletonCard â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 function SkeletonCard() {
   return (
     <article className="w-full rounded-[12px] border border-[rgba(229,231,235,0.8)] overflow-hidden shadow-sm flex flex-col p-2.5 animate-pulse bg-white/10">
@@ -159,7 +160,7 @@ function SkeletonCard() {
   );
 }
 
-// ── PreviewModal ──────────────────────────────────────────────────────────────
+// â”€â”€ PreviewModal â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 function getInitials(name: string) {
   if (!name) return "U";
   return name
@@ -640,7 +641,7 @@ function PreviewModal({
   );
 }
 
-// ── ComponentCard ─────────────────────────────────────────────────────────────
+// â”€â”€ ComponentCard â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 import { memo } from "react";
 
 const ComponentCard = memo(function ComponentCard({
@@ -694,37 +695,32 @@ const ComponentCard = memo(function ComponentCard({
     }
   }
 
+  const categoryLabel =
+    (item.tags && item.tags[0]) || item.designType || "Component";
+
   return (
-    <article
-      className="w-full rounded-[12px] border border-[rgba(229,231,235,0.8)] overflow-hidden shadow-[0_1px_3px_rgba(0,0,0,0.1),0_1px_2px_-1px_rgba(0,0,0,0.1)] transition-shadow group flex flex-col p-2.5 font-manrope"
-      style={{
-        background:
-          "radial-gradient(100% 100% at 50% 50%, rgba(255,255,255,0.26), rgba(255,255,255,0.06))",
-      }}
-    >
+    <article className="w-full rounded-[12px] border border-[#E2E5EC] dark:border-white/10 bg-white dark:bg-[#14141A] p-1.5 shadow-[0_2px_10px_rgba(15,17,21,0.03)] hover:shadow-md transition-shadow group flex flex-col font-inter">
       {/* Preview */}
       <div
-        className="relative cursor-pointer group/preview overflow-hidden w-full aspect-[16/9] rounded-[8px] border-1 border-[#54636C] bg-[#92A7B3] p-[4px] shrink-0"
+        className="relative cursor-pointer group/preview overflow-hidden w-full aspect-[16/10] rounded-[5px] border border-[#E5E7EB]/80 dark:border-white/10 bg-[#F3F4F6] dark:bg-[#0A0A0D] shrink-0"
         onClick={onPreview}
         title="Click to preview"
       >
-        <div className="relative w-full h-full overflow-hidden rounded-[4px] bg-[#92A7B3]">
-          {cardImageUrl ? (
-            <Image
-              loader={cloudinaryLoader}
-              src={cardImageUrl}
-              alt={item.name}
-              fill
-              priority={priority}
-              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, (max-width: 1536px) 33vw, 25vw"
-              className="object-cover object-top w-full h-full"
-            />
-          ) : (
-            <div className="h-full w-full flex items-center justify-center text-gray-500 text-sm">
-              No preview
-            </div>
-          )}
-        </div>
+        {cardImageUrl ? (
+          <Image
+            loader={cloudinaryLoader}
+            src={cardImageUrl}
+            alt={item.name}
+            fill
+            priority={priority}
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, (max-width: 1536px) 33vw, 25vw"
+            className="object-cover object-top w-full h-full"
+          />
+        ) : (
+          <div className="h-full w-full flex items-center justify-center text-gray-400 text-xs">
+            No preview
+          </div>
+        )}
         <button
           type="button"
           onClick={(event) => {
@@ -735,119 +731,75 @@ const ComponentCard = memo(function ComponentCard({
           aria-pressed={isFavorite}
           aria-label={isFavorite ? "Remove from favorites" : "Add to favorites"}
           title={isFavorite ? "Remove from favorites" : "Add to favorites"}
-          className={`absolute right-3 top-3 z-10 flex h-8 w-8 items-center justify-center rounded-full border border-white/30 bg-black/50 text-white shadow-sm backdrop-blur transition-all hover:scale-105 hover:text-red-300 disabled:cursor-wait disabled:opacity-70 ${
+          className={`absolute right-2.5 top-2.5 z-10 flex h-7 w-7 items-center justify-center rounded-full border border-black/10 bg-white/90 text-[#121619] shadow-xs transition-all hover:scale-105 hover:text-red-500 disabled:cursor-wait disabled:opacity-70 ${
             isFavorite
               ? "opacity-100 text-red-500"
               : "opacity-0 group-hover/preview:opacity-100"
           }`}
         >
           <Heart
-            size={16}
+            size={14}
             strokeWidth={2}
             fill={isFavorite ? "currentColor" : "none"}
           />
         </button>
       </div>
 
-      {/* Footer row */}
-      <div className="px-2 pt-2 pb-1.5 flex items-center justify-between shrink-0">
-        <div className="flex items-center gap-1 min-w-0">
-          <span className="font-semibold text-white text-[12.5px] truncate">
-            {item.name}
-          </span>
+      {/* Title + Category Tag */}
+      <div className="px-2 pt-3 flex items-center justify-between gap-2">
+        <h3 className="font-inter text-[14.5px] font-semibold text-[#121619] dark:text-[#F2F4F8] truncate">
+          {item.name}
+        </h3>
+        <span className="shrink-0 rounded-md border border-[#E2E5EC] dark:border-white/15 bg-[#F8F9FB] dark:bg-white/5 px-2 py-0.5 text-[11px] font-medium text-[#4B5563] dark:text-[#F2F4F8]/80">
+          {categoryLabel}
+        </span>
+      </div>
+
+      {/* Description */}
+      <p className="px-2 mt-1.5 min-h-[34px] text-[12px] leading-[17px] text-[#6B7280] dark:text-[#F2F4F8]/70 line-clamp-2">
+        {item.description ||
+          "Editorial luxury consumer showcase featuring spec grids and clean responsive layout."}
+      </p>
+
+      {/* Bottom Row: Tier + Copies + Copy Button */}
+      <div className="px-2 pb-1.5 mt-3.5 pt-1 flex items-center justify-between gap-2">
+        <div className="flex items-center gap-2 min-w-0">
           {isPro ? (
-            <span
-              className="flex items-center gap-1 text-[0.6rem] font-bold px-1.5 py-0.5 rounded-md shrink-0 tracking-wide text-[#9FE870]"
-              title="Pro component (Subscription required)"
-            >
-              <Crown size={18} color="#f19239ff" strokeWidth={2} />
-              <span className="text-[9.5px] font-bold text-[#f19239ff] uppercase tracking-wide">
-                PRO
-              </span>
+            <span className="rounded border border-[#F59E0B]/60 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-[#D97706]">
+              PRO
             </span>
           ) : (
-            <span className="text-[9.5px] font-bold text-[#F0F8FF] px-1.5 py-0.5 rounded border border-[#737373] bg-[#8F8F8F] shrink-0 uppercase tracking-wide">
+            <span className="rounded border border-[#D1D5DB] dark:border-white/20 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-[#4B5563] dark:text-[#F2F4F8]/75">
               FREE
             </span>
           )}
+          <span className="text-[12px] text-[#6B7280] dark:text-[#F2F4F8]/70 truncate">
+            {formatCompactCount(downloadCount)} copies
+          </span>
         </div>
 
-        <div className="flex items-center gap-1 text-white text-[11.5px]">
-          <div className="flex items-center ml-1">
-            <ArrowDownToLine size={15} strokeWidth={1.5} />
-            <span className="font-medium ml-0.5">
-              {formatCompactCount(downloadCount)}
-            </span>
-          </div>
-        </div>
-      </div>
-
-      {/* Actions */}
-      <div className="px-1 pb-1 shrink-0">
         <button
           type="button"
           onClick={handleCopy}
           disabled={isCopying || isSuccess}
-          className={`w-full flex items-center justify-center gap-1.5 text-[13px] font-semibold rounded-full py-1.5 mt-1 transition-all duration-300 cursor-pointer font-manrope border ${
+          className={`inline-flex items-center justify-center gap-1.5 rounded-lg px-3.5 py-1.5 text-[12px] font-semibold transition-all cursor-pointer shrink-0 ${
             isSuccess
-              ? "bg-green-50 text-green-600 border-green-200"
+              ? "bg-emerald-500 text-white"
               : showLock
-                ? "bg-white/10 text-white/50 border-white/30"
-                : "text-white bg-white/10 hover:bg-white/20 border-[rgba(229,231,235,0.5)] hover:border-white/80"
-          } disabled:opacity-100`}
+                ? "bg-[#5848F5]/80 text-white hover:bg-[#5848F5]"
+                : "bg-[#5848F5] text-white hover:brightness-105"
+          }`}
         >
-          {isSuccess ? (
-            <span className="flex items-center gap-1.5 animate-in fade-in zoom-in duration-300">
-              <svg
-                width="14"
-                height="14"
-                viewBox="0 0 16 16"
-                fill="none"
-                className="text-green-500"
-              >
-                <path
-                  d="M3 8.5L6 11.5L13 4.5"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
-              Copied
-            </span>
-          ) : showLock ? (
-            <span className="flex items-center gap-1.5">
-              <svg
-                width="14"
-                height="14"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
-                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-              </svg>
-              Unlock
-            </span>
-          ) : (
-            <>
-              <Copy size={16} color="currentColor" strokeWidth={1.25} />
-
-              {isCopying ? "Copying…" : "Copy"}
-            </>
-          )}
+          {isSuccess ? "Copied" : showLock ? "Unlock" : isCopying ? "Copying..." : "Copy"}
         </button>
       </div>
     </article>
   );
 });
 
-// ── QUERY CONFIG (shared) ─────────────────────────────────────────────────────
+// â”€â”€ QUERY CONFIG (shared) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 const STALE_TIME = 30 * 1000; // Treat SSR data as fresh; only refetch when genuinely stale
-const GC_TIME = 5 * 60 * 1000; // 5 minutes — data kept in memory after unmount
+const GC_TIME = 5 * 60 * 1000; // 5 minutes â€” data kept in memory after unmount
 
 function getDesignType(viewMode: ViewMode): "Wireframe" | "UI Design" {
   return viewMode === "wireframe" ? "Wireframe" : "UI Design";
@@ -914,7 +866,7 @@ function buildQueryOptions(
   } as const;
 }
 
-// ── Main Page ─────────────────────────────────────────────────────────────────
+// â”€â”€ Main Page â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 export default function ComponentsClient({
   initialPage,
   initialTags = [],
@@ -1028,7 +980,7 @@ export default function ComponentsClient({
     };
   }, []);
 
-  // ── Data fetching ──────────────────────────────────────────────────────────
+  // â”€â”€ Data fetching â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
   const {
     data,
     isLoading,
@@ -1075,7 +1027,7 @@ export default function ComponentsClient({
   const total =
     data?.pages[0]?.pagination?.total ?? (initialPage?.pagination?.total || 0);
 
-  // ── Prefetch a category on hover ───────────────────────────────────────────
+  // â”€â”€ Prefetch a category on hover â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
   const toggleFavoriteMutation = useMutation({
     mutationFn: (componentId: string) =>
       componentsApi.toggleFavorite(componentId),
@@ -1189,7 +1141,7 @@ export default function ComponentsClient({
     setPriceMode((current) => (current === mode ? "all" : mode));
   }, []);
 
-  // ── Client-side filters ────────────────────────────────────────────────────
+  // â”€â”€ Client-side filters â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
   const filtered = useMemo(() => {
     let out = items;
     // Non-pro users can only see free components or pro components unlocked by admin
@@ -1255,7 +1207,7 @@ export default function ComponentsClient({
     return () => observer.disconnect();
   }, [fetchNextPage, hasNextPage, isFetchingNextPage]);
 
-  // ── Copy handler ───────────────────────────────────────────────────────────
+  // â”€â”€ Copy handler â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
   async function onCopy(
     item: ComponentItem,
     closePreview?: () => void,
@@ -1314,7 +1266,7 @@ export default function ComponentsClient({
   // How many skeleton cards to show
   const SKELETON_COUNT = PAGE_SIZE;
   const showSkeletons = isLoading && items.length === 0;
-  // isFetching (but not initial load) = stale re-fetch in background — keep old data, no skeleton
+  // isFetching (but not initial load) = stale re-fetch in background â€” keep old data, no skeleton
   const showStaleIndicator = isFetching && !isLoading;
 
   const mainScrollRef = useRef<HTMLDivElement>(null);
@@ -1366,478 +1318,318 @@ export default function ComponentsClient({
   }, [filtered.length, showSkeletons]);
 
   return (
-    <>
-      <LandingNavbar solid />
-      <div className="relative flex h-[calc(100dvh-66px)] overflow-hidden bg-[#0d1830] font-manrope text-white">
-        <div
-          className="pointer-events-none fixed inset-0 z-0 overflow-hidden"
-          style={{
-            transform: "translate3d(0, 0, 0)",
-            backfaceVisibility: "hidden",
-            contain: "strict",
-          }}
-          data-node-id="218:67"
-        >
-          <Image
-            src="/components-page/figma-bg.svg"
-            alt=""
-            fill
-            priority
-            sizes="100vw"
-            className="block object-cover w-full h-full"
-          />
-        </div>
-        <style
-          dangerouslySetInnerHTML={{
-            __html: `
-        .no-scrollbar::-webkit-scrollbar {
-          display: none !important;
-        }
-        .no-scrollbar {
-          -ms-overflow-style: none !important;
-          scrollbar-width: none !important;
-        }
-        .category-scrollbar {
-          scrollbar-width: thin;
-          scrollbar-color: transparent transparent;
-        }
-        .category-scrollbar::-webkit-scrollbar {
-          width: 8px;
-        }
-        .category-scrollbar::-webkit-scrollbar-track {
-          background: transparent;
-        }
-        .category-scrollbar::-webkit-scrollbar-thumb {
-          background: transparent;
-          border: 2px solid transparent;
-          border-radius: 999px;
-          background-clip: content-box;
-        }
-        .category-scrollbar:hover,
-        .category-scrollbar:focus-within {
-          scrollbar-color: #cbd5e1 transparent;
-        }
-        .category-scrollbar:hover::-webkit-scrollbar-thumb,
-        .category-scrollbar:focus-within::-webkit-scrollbar-thumb {
-          background: #cbd5e1;
-          background-clip: content-box;
-        }
-        .category-scrollbar::-webkit-scrollbar-thumb:hover {
-          background: #94a3b8;
-          background-clip: content-box;
-        }
-        @keyframes shimmer {
-          0% { background-position: 200% 0; }
-          100% { background-position: -200% 0; }
-        }
-      `,
-          }}
-        />
-        {/* ── Left Sidebar ───────────────────────────────────────────────── */}
-        <aside className="relative z-10 hidden lg:flex flex-col w-[260px] shrink-0 bg-transparent pt-4 font-sans h-full self-start">
-          {/* Plan / Subscription Summary Card */}
-          <div className="min-h-[267px] shrink-0">
-            {!isInitialized ||
-            (!!user && isSubLoading && subscriptionData === undefined) ||
-            (isProUser &&
-              isCurrentSubLoading &&
-              currentSubscription === undefined) ? (
-              <SubscriptionCardSkeleton />
-            ) : (
-              <SubscriptionCard
-                subscription={isProUser ? activeSubscription : null}
-                onManage={() => setPricingModalOpen(true)}
-                totalComponents={entireTotalCount}
+    <div className="min-h-screen bg-[#F2F4F8] dark:bg-[#0A0A0D] font-inter text-[#121619] dark:text-[#F2F4F8]">
+      <LandingNavbar noShadow />
+
+      <div className="flex min-h-[calc(100dvh-66px)] flex-col md:flex-row">
+        {/* Left Sidebar */}
+        <aside className="w-full md:w-[288px] md:sticky md:top-[66px] md:h-[calc(100dvh-66px)] shrink-0 border-b md:border-b-0 md:border-r border-[#E2E5EC] dark:border-white/10 bg-[#F2F4F8] dark:bg-[#0E0E12] p-4 flex flex-col gap-5 md:overflow-hidden">
+          {/* Subscription Status Card */}
+          <div className="shrink-0 rounded-xl border border-[#E2E5EC] dark:border-white/10 bg-white dark:bg-[#14141A] p-3.5 shadow-xs">
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2 min-w-0">
+                <span className="h-2 w-2 shrink-0 rounded-full bg-[#F97316]" />
+                <span className="text-[12.5px] font-semibold text-[#121619] dark:text-[#F2F4F8] truncate">
+                  {isProUser ? "Pro Subscription" : "Free Plan"}
+                </span>
+              </div>
+              <span className="shrink-0 rounded-full bg-[#ECFDF5] dark:bg-emerald-500/15 px-2 py-0.5 text-[10.5px] font-semibold text-[#059669] dark:text-emerald-400">
+                {isProUser ? "Active" : "Free"}
+              </span>
+            </div>
+
+            <div className="mt-2.5 flex items-baseline justify-between text-[11.5px]">
+              <span className="font-semibold text-[#121619] dark:text-[#F2F4F8]">
+                {isProUser ? "197 days" : "25+ Free"}
+              </span>
+              <span className="text-[#6B7280] dark:text-[#F2F4F8]/65">
+                {isProUser &&
+                activeSubscription &&
+                "endDate" in activeSubscription &&
+                activeSubscription.endDate
+                  ? `Until ${new Date(String(activeSubscription.endDate)).toLocaleDateString("en-US", { month: "short", year: "numeric" })}`
+                  : isProUser
+                    ? "Until Jun 2027"
+                    : "Upgrade anytime"}
+              </span>
+            </div>
+
+            <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-[#E5E7EB] dark:bg-white/10">
+              <div
+                className="h-full rounded-full bg-[#10B981]"
+                style={{ width: isProUser ? "72%" : "30%" }}
               />
-            )}
-          </div>
+            </div>
 
-          {/* Components section (Fixed in Position) */}
-          <div className="px-6 flex items-center gap-2 mb-3 shrink-0">
-            <span className="font-bold text-white text-[15px]">Components</span>
-            <span className="ml-auto text-[0.65rem] font-bold bg-[#e5e7eb] text-[#4a5565] px-2 py-0.5 rounded">
-              {total > 0 ? `${total}+` : total}
-            </span>
-          </div>
-
-          {/* Scrollable Categories List Container (Hidden scrollbar) */}
-          <div className="category-scrollbar flex-1 overflow-y-auto pb-8 select-none">
-            <nav className="flex flex-col px-3">
-              {categories.map((cat) => (
+            <div className="mt-2.5 flex items-center justify-between text-[11px]">
+              <span className="text-[#6B7280] dark:text-[#F2F4F8]/70">
+                200+ Figma Assets
+              </span>
+              {isProUser ? (
+                <span className="font-semibold text-[#121619] dark:text-[#F2F4F8]">
+                  Unlimited
+                </span>
+              ) : (
                 <button
-                  key={cat}
                   type="button"
-                  onClick={() => selectCategory(cat)}
-                  onMouseEnter={() => prefetchCategory(cat)}
-                  onFocus={() => prefetchCategory(cat)}
-                  className={`flex items-center justify-between px-3 py-2.5 rounded-lg text-[0.85rem] font-medium transition-all cursor-pointer font-manrope border ${
-                    activeCategory === cat
-                      ? "text-white font-bold bg-white/5 border-white/20 shadow-[0_1px_2px_rgba(35,139,69,0.05)]"
-                      : "text-white hover:text-white hover:bg-white/5 border-transparent"
-                  }`}
+                  onClick={() => setPricingModalOpen(true)}
+                  className="font-semibold text-[#5848F5] hover:underline cursor-pointer"
                 >
-                  {cat}
-                  <span
-                    className={
-                      activeCategory === cat ? "text-white" : "text-white/55"
-                    }
-                  >
-                    <IconChevron />
-                  </span>
+                  Upgrade
                 </button>
-              ))}
+              )}
+            </div>
+          </div>
+
+          {/* Libraries List */}
+          <div className="flex flex-col md:flex-1 md:min-h-0 md:overflow-hidden">
+            <div className="mb-2.5 shrink-0 flex items-center justify-between px-2 text-[11px] font-semibold uppercase tracking-wider text-[#6B7280] dark:text-[#F2F4F8]/60">
+              <span>LIBRARIES</span>
+              <span>{entireTotalCount || filtered.length} TOTAL</span>
+            </div>
+
+            <nav className="flex md:flex-1 md:min-h-0 md:flex-col gap-1 overflow-x-auto md:overflow-x-visible md:overflow-y-auto md:overscroll-contain pb-1 md:pb-0 md:pr-1">
+              {categories.map((cat) => {
+                const isAll = cat === "All";
+                const label = isAll ? "All Components" : cat;
+                const isActive = activeCategory === cat;
+                const count = isAll
+                  ? entireTotalCount || filtered.length
+                  : filtered.filter((item) => item.tags?.includes(cat)).length;
+
+                return (
+                  <button
+                    key={cat}
+                    type="button"
+                    onClick={() => setActiveCategory(cat)}
+                    className={`flex shrink-0 items-center justify-between gap-2 rounded-lg px-2.5 py-2 text-left text-[12.5px] transition-colors cursor-pointer ${
+                      isActive
+                        ? "bg-[#EBE8FC] dark:bg-[#6651EA]/25 font-semibold text-[#5848F5] dark:text-[#F2F4F8]"
+                        : "font-medium text-[#2A2D36] dark:text-[#F2F4F8]/75 hover:bg-black/[0.04] dark:hover:bg-white/[0.06]"
+                    }`}
+                  >
+                    <span className="flex items-center gap-2 truncate">
+                      <LayoutGrid
+                        size={14}
+                        className={
+                          isActive
+                            ? "text-[#5848F5] dark:text-[#F2F4F8] shrink-0"
+                            : "text-[#6B7280] dark:text-[#F2F4F8]/60 shrink-0"
+                        }
+                      />
+                      <span className="truncate">{label}</span>
+                    </span>
+                    <span className="text-[11px] font-medium text-[#6B7280] dark:text-[#F2F4F8]/60">
+                      {count}
+                    </span>
+                  </button>
+                );
+              })}
             </nav>
           </div>
         </aside>
 
-        {/* ── Main Area (Title collapses under navbar, cards scroll natively below the white line) ──────────────── */}
-        <div className="relative z-10 flex-1 flex flex-col min-w-0 bg-transparent h-full overflow-hidden pl-8 pr-0">
-          {/* Header area (Title + Filter toolbar) */}
-          <div
-            ref={headerWrapperRef}
-            className="shrink-0 bg-transparent"
-            onWheel={(e) => {
-              if (mainScrollRef.current) {
-                mainScrollRef.current.scrollTop += e.deltaY;
-              }
-            }}
-          >
-            {/* Page title section (scrolls up and goes under navbar) */}
-            <div ref={titleRef} className="pt-4 pb-2 bg-transparent pr-8">
-              <h1 className="font-outfit font-bold text-[24px] text-white leading-[30px]">
+        {/* Main Content */}
+        <main
+          ref={mainScrollRef}
+          className="flex-1 px-5 py-6 sm:px-8"
+        >
+          {/* Header Row */}
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+            <div>
+              <h1 className="font-inter text-[24px] sm:text-[30px] font-bold leading-[1.2] tracking-[-0.02em] text-[#0A0A0D] dark:text-[#F2F4F8]">
                 Browse Figma Components, Wireframe &amp; UI Design
               </h1>
-              <p className="font-manrope font-normal text-[14px] text-[#cccccc] mt-1">
-                {total > 0 ? `${total}+ Components` : "Components"}
+              <p className="mt-1 font-inter text-[13.5px] text-[#4B5563] dark:text-[#F2F4F8]/75">
+                Discover cleanly structured Figma components powered by smart
+                variants and design tokens.
               </p>
             </div>
 
-            {/* Toolbar Section (Sticky under navbar with transparent background) */}
-            <div
-              ref={filterRef}
-              className="py-2.5 bg-transparent border-b border-transparent -ml-8 pl-8 pr-8"
-            >
-              <div className="flex flex-wrap items-center gap-3">
-                {/* 1. Search Box */}
-                <div className="relative flex items-center w-full sm:w-[260px] md:w-[280px] lg:w-[310px] h-[38px] rounded-lg border border-white/20 bg-transparent px-3 text-white transition-all focus-within:border-white/40 focus-within:ring-1 focus-within:ring-white/10">
-                  <Search size={15} className="text-white/50 shrink-0 mr-2.5" />
-                  <input
-                    type="text"
-                    placeholder="Search components..."
-                    value={search}
-                    onChange={(e) => setSearch(e.target.value)}
-                    className="w-full bg-transparent text-[13px] text-white placeholder-white/40 focus:outline-none"
-                  />
-                </div>
-
-                {/* 2. View Mode Toggle (Wireframe / UI Design) */}
-                <div className="relative flex items-center h-[38px] rounded-lg border border-white/20 bg-transparent p-1 gap-1 shrink-0">
-                  <button
-                    type="button"
-                    onClick={() => setViewMode("wireframe")}
-                    className="relative flex items-center gap-1.5 px-3.5 py-1.5 rounded-md text-[13px] font-medium transition-colors cursor-pointer select-none"
-                  >
-                    {viewMode === "wireframe" && (
-                      <motion.div
-                        layoutId="browse-view-mode-pill"
-                        className="absolute inset-0 rounded-md bg-[#5c6679] border border-white/20 shadow-sm"
-                        transition={{
-                          type: "spring",
-                          stiffness: 500,
-                          damping: 35,
-                        }}
-                      />
-                    )}
-                    <span
-                      className={`relative z-10 flex items-center gap-1.5 transition-colors duration-150 ${
-                        viewMode === "wireframe"
-                          ? "text-white font-semibold"
-                          : "text-white/70 hover:text-white"
-                      }`}
-                    >
-                      <IconWireframe />
-                      <span>Wireframe</span>
-                    </span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setViewMode("ui-design")}
-                    className="relative flex items-center gap-1.5 px-3.5 py-1.5 rounded-md text-[13px] font-medium transition-colors cursor-pointer select-none"
-                  >
-                    {viewMode === "ui-design" && (
-                      <motion.div
-                        layoutId="browse-view-mode-pill"
-                        className="absolute inset-0 rounded-md bg-[#5c6679] border border-white/20 shadow-sm"
-                        transition={{
-                          type: "spring",
-                          stiffness: 500,
-                          damping: 35,
-                        }}
-                      />
-                    )}
-                    <span
-                      className={`relative z-10 flex items-center gap-1.5 transition-colors duration-150 ${
-                        viewMode === "ui-design"
-                          ? "text-white font-semibold"
-                          : "text-white/70 hover:text-white"
-                      }`}
-                    >
-                      <SquarePen size={14} strokeWidth={1.8} />
-                      <span>UI Design</span>
-                    </span>
-                  </button>
-                </div>
-
-                {/* 3. Platform Mode Toggle (All / Web / App) */}
-                <div className="relative flex items-center h-[38px] rounded-lg border border-white/20 bg-transparent p-1 gap-1 shrink-0">
-                  <button
-                    type="button"
-                    onClick={() => setPlatformMode("all")}
-                    className="relative flex items-center justify-center px-3.5 py-1.5 rounded-md text-[13px] font-medium transition-colors cursor-pointer select-none"
-                  >
-                    {platformMode === "all" && (
-                      <motion.div
-                        layoutId="browse-platform-mode-pill"
-                        className="absolute inset-0 rounded-md bg-[#5c6679] border border-white/20 shadow-sm"
-                        transition={{
-                          type: "spring",
-                          stiffness: 500,
-                          damping: 35,
-                        }}
-                      />
-                    )}
-                    <span
-                      className={`relative z-10 transition-colors duration-150 ${
-                        platformMode === "all"
-                          ? "text-white font-semibold"
-                          : "text-white/70 hover:text-white"
-                      }`}
-                    >
-                      All
-                    </span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setPlatformMode("web")}
-                    className="relative flex items-center justify-center px-3.5 py-1.5 rounded-md text-[13px] font-medium transition-colors cursor-pointer select-none"
-                  >
-                    {platformMode === "web" && (
-                      <motion.div
-                        layoutId="browse-platform-mode-pill"
-                        className="absolute inset-0 rounded-md bg-[#5c6679] border border-white/20 shadow-sm"
-                        transition={{
-                          type: "spring",
-                          stiffness: 500,
-                          damping: 35,
-                        }}
-                      />
-                    )}
-                    <span
-                      className={`relative z-10 transition-colors duration-150 ${
-                        platformMode === "web"
-                          ? "text-white font-semibold"
-                          : "text-white/70 hover:text-white"
-                      }`}
-                    >
-                      Web
-                    </span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setPlatformMode("app")}
-                    className="relative flex items-center justify-center px-3.5 py-1.5 rounded-md text-[13px] font-medium transition-colors cursor-pointer select-none"
-                  >
-                    {platformMode === "app" && (
-                      <motion.div
-                        layoutId="browse-platform-mode-pill"
-                        className="absolute inset-0 rounded-md bg-[#5c6679] border border-white/20 shadow-sm"
-                        transition={{
-                          type: "spring",
-                          stiffness: 500,
-                          damping: 35,
-                        }}
-                      />
-                    )}
-                    <span
-                      className={`relative z-10 transition-colors duration-150 ${
-                        platformMode === "app"
-                          ? "text-white font-semibold"
-                          : "text-white/70 hover:text-white"
-                      }`}
-                    >
-                      App
-                    </span>
-                  </button>
-                </div>
-
-                {/* 4. Pricing Mode Toggle (Free / Pro) */}
-                <div className="relative flex items-center h-[38px] rounded-lg border border-white/20 bg-transparent p-1 gap-1 shrink-0">
-                  <AnimatePresence initial={false}>
-                    {priceMode === "free" && (
-                      <motion.div
-                        key="pill-free"
-                        layoutId="browse-price-mode-pill"
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        exit={{ opacity: 0 }}
-                        className="absolute left-1 top-1 bottom-1 w-[calc(50%-4px)] rounded-md bg-[#5c6679] border border-white/20 shadow-sm pointer-events-none"
-                        transition={{
-                          type: "spring",
-                          stiffness: 500,
-                          damping: 35,
-                        }}
-                      />
-                    )}
-                    {priceMode === "pro" && (
-                      <motion.div
-                        key="pill-pro"
-                        layoutId="browse-price-mode-pill"
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        exit={{ opacity: 0 }}
-                        className="absolute right-1 top-1 bottom-1 w-[calc(50%-4px)] rounded-md bg-[#5c6679] border border-white/20 shadow-sm pointer-events-none"
-                        transition={{
-                          type: "spring",
-                          stiffness: 500,
-                          damping: 35,
-                        }}
-                      />
-                    )}
-                  </AnimatePresence>
-                  <button
-                    type="button"
-                    onClick={() => togglePriceMode("free")}
-                    className="relative z-10 flex-1 flex items-center justify-center px-3.5 py-1.5 rounded-md text-[13px] font-medium transition-colors cursor-pointer select-none"
-                  >
-                    <span
-                      className={`transition-colors duration-150 ${
-                        priceMode === "free"
-                          ? "text-white font-semibold"
-                          : "text-white/70 hover:text-white"
-                      }`}
-                    >
-                      Free
-                    </span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => togglePriceMode("pro")}
-                    className="relative z-10 flex-1 flex items-center justify-center gap-1.5 px-3.5 py-1.5 rounded-md text-[13px] font-medium transition-colors cursor-pointer select-none"
-                  >
-                    <Crown
-                      size={14}
-                      color={priceMode === "pro" ? "#FFFFFF" : "#FF7A1B"}
-                      strokeWidth={2}
-                      className="transition-transform active:scale-95"
-                    />
-                    <span
-                      className={`transition-colors duration-150 ${
-                        priceMode === "pro"
-                          ? "text-white font-semibold"
-                          : "text-white/70 hover:text-white"
-                      }`}
-                    >
-                      Pro
-                    </span>
-                  </button>
-                </div>
-              </div>
+            <div className="inline-flex shrink-0 items-center gap-2 self-start rounded-full border border-[#E2E5EC] dark:border-white/15 bg-white dark:bg-[#14141A] px-3.5 py-1.5 text-[12px] font-medium text-[#121619] dark:text-[#F2F4F8] shadow-xs">
+              <span className="h-2 w-2 rounded-full bg-[#10B981]" />
+              <span>{filtered.length} components</span>
             </div>
           </div>
 
-          {/* Grid area (Pure native scroll container starting directly at the white line) */}
-          <div
-            ref={mainScrollRef}
-            className="category-scrollbar flex-1 overflow-y-auto overflow-x-hidden pt-2 pb-8 pr-8"
-          >
-            {isError && (
-              <div className="flex items-center justify-center py-24 text-red-200 text-sm">
-                Could not load components from API.
-              </div>
-            )}
-
-            {!isLoading && !isError && filtered.length === 0 && (
-              <div className="flex flex-col items-center justify-center py-24 text-white/70 gap-2">
-                <IconGrid />
-                <p className="text-sm">No components match your filters.</p>
-              </div>
-            )}
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 min-[1700px]:grid-cols-5 min-[2300px]:grid-cols-6 min-[2700px]:grid-cols-7 min-[3200px]:grid-cols-8 gap-4 components-cards-grid">
-              {/* Skeleton cards during initial load */}
-              {showSkeletons &&
-                Array.from({ length: SKELETON_COUNT }).map((_, i) => (
-                  <SkeletonCard key={`sk-${i}`} />
-                ))}
-
-              {/* Real cards — shown as soon as data arrives (or placeholderData) */}
-              {!showSkeletons &&
-                filtered.map((item, index) => (
-                  <ComponentCard
-                    key={item._id}
-                    item={item}
-                    priority={index < 4}
-                    isCopying={activeId === item._id}
-                    onCopy={() => onCopy(item)}
-                    onDownloadRecorded={() => recordDownload(item)}
-                    onPreview={() => setPreviewItem(item)}
-                    isFavorite={favoriteIds.has(item._id)}
-                    onFavoriteToggle={() => handleFavoriteToggle(item)}
-                    isFavoritePending={
-                      toggleFavoriteMutation.isPending &&
-                      toggleFavoriteMutation.variables === item._id
-                    }
-                    isProUser={isProUser}
-                    viewMode={viewMode}
-                  />
-                ))}
-
-              {isFetchingNextPage &&
-                Array.from({ length: 3 }).map((_, i) => (
-                  <SkeletonCard key={`next-sk-${i}`} />
-                ))}
+          {/* Sticky Filter Toolbar */}
+          <div className="sticky top-[66px] z-30 mt-2 -mx-5 px-5 sm:-mx-8 sm:px-8 py-3 bg-[#F2F4F8]/95 dark:bg-[#0A0A0D]/95 backdrop-blur-md">
+            <div className="flex flex-wrap items-center gap-2.5 rounded-xl border border-[#E2E5EC] dark:border-white/10 bg-white dark:bg-[#14141A] p-2 shadow-xs">
+            {/* Search Input */}
+            <div className="flex flex-1 min-w-[220px] items-center gap-2 rounded-lg border border-[#E5E7EB] dark:border-white/10 bg-[#F9FAFB] dark:bg-[#0A0A0D] px-3 py-2">
+              <Search size={15} className="text-[#6B7280] shrink-0" />
+              <input
+                type="text"
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                placeholder="Search by name, pattern, or keyword..."
+                className="w-full bg-transparent text-[13px] text-[#121619] dark:text-[#F2F4F8] placeholder:text-[#9CA3AF] focus:outline-none"
+              />
             </div>
 
-            {!isError && filtered.length > 0 && (
-              <div ref={loadMoreRef} className="flex justify-center py-6">
-                {hasNextPage ? (
-                  <span className="text-xs font-semibold text-gray-400">
-                    {isFetchingNextPage ? "Loading more..." : "Scroll for more"}
-                  </span>
-                ) : (
-                  <span className="text-xs font-semibold text-gray-300">
-                    You have reached the end
-                  </span>
-                )}
-              </div>
-            )}
+            {/* View Mode Toggle: Wireframes | UI Design */}
+            <div className="inline-flex items-center rounded-lg border border-[#E5E7EB] dark:border-white/10 bg-[#F9FAFB] dark:bg-[#0A0A0D] p-1">
+              <button
+                type="button"
+                onClick={() => setViewMode("wireframe")}
+                className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-[12px] font-medium transition-colors cursor-pointer ${
+                  viewMode === "wireframe"
+                    ? "bg-[#D1D5DB]/70 dark:bg-white/15 text-[#121619] dark:text-[#F2F4F8]"
+                    : "text-[#4B5563] dark:text-[#F2F4F8]/70 hover:text-[#121619] dark:hover:text-[#F2F4F8]"
+                }`}
+              >
+                <Frame size={13} />
+                <span>Wireframes</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setViewMode("ui-design")}
+                className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-[12px] font-medium transition-colors cursor-pointer ${
+                  viewMode === "ui-design"
+                    ? "bg-[#D1D5DB]/70 dark:bg-white/15 text-[#121619] dark:text-[#F2F4F8]"
+                    : "text-[#4B5563] dark:text-[#F2F4F8]/70 hover:text-[#121619] dark:hover:text-[#F2F4F8]"
+                }`}
+              >
+                <PenTool size={13} />
+                <span>UI Design</span>
+              </button>
+            </div>
+
+            {/* Platform Filter: All | Web | Mobile */}
+            <div className="inline-flex items-center rounded-lg border border-[#E5E7EB] dark:border-white/10 bg-[#F9FAFB] dark:bg-[#0A0A0D] p-1">
+              {(
+                [
+                  { id: "all", label: "All" },
+                  { id: "web", label: "Web" },
+                  { id: "app", label: "Mobile" },
+                ] as const
+              ).map((p) => (
+                <button
+                  key={p.id}
+                  type="button"
+                  onClick={() => setPlatformMode(p.id)}
+                  className={`rounded-md px-2.5 py-1 text-[12px] font-medium transition-colors cursor-pointer ${
+                    platformMode === p.id
+                      ? "bg-[#D1D5DB]/70 dark:bg-white/15 text-[#121619] dark:text-[#F2F4F8]"
+                      : "text-[#4B5563] dark:text-[#F2F4F8]/70 hover:text-[#121619] dark:hover:text-[#F2F4F8]"
+                  }`}
+                >
+                  {p.label}
+                </button>
+              ))}
+            </div>
+
+            {/* Pricing Filter: Free | Pro */}
+            <div className="inline-flex items-center rounded-lg border border-[#E5E7EB] dark:border-white/10 bg-[#F9FAFB] dark:bg-[#0A0A0D] p-1">
+              <button
+                type="button"
+                onClick={() =>
+                  setPriceMode(priceMode === "free" ? "all" : "free")
+                }
+                className={`rounded-md px-2.5 py-1 text-[12px] font-medium transition-colors cursor-pointer ${
+                  priceMode === "free"
+                    ? "bg-[#D1D5DB]/70 dark:bg-white/15 text-[#121619] dark:text-[#F2F4F8]"
+                    : "text-[#4B5563] dark:text-[#F2F4F8]/70 hover:text-[#121619] dark:hover:text-[#F2F4F8]"
+                }`}
+              >
+                Free
+              </button>
+              <button
+                type="button"
+                onClick={() =>
+                  setPriceMode(priceMode === "pro" ? "all" : "pro")
+                }
+                className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-[12px] font-medium transition-colors cursor-pointer ${
+                  priceMode === "pro"
+                    ? "bg-[#D1D5DB]/70 dark:bg-white/15 text-[#121619] dark:text-[#F2F4F8]"
+                    : "text-[#4B5563] dark:text-[#F2F4F8]/70 hover:text-[#121619] dark:hover:text-[#F2F4F8]"
+                }`}
+              >
+                <span className="h-1.5 w-1.5 rounded-full bg-[#F59E0B]" />
+                <span>Pro</span>
+              </button>
+            </div>
+            </div>
           </div>
-        </div>
 
-        {/* Preview Modal */}
-        {previewItem && (
-          <PreviewModal
-            key={`${previewItem._id}-${viewMode}`}
-            item={previewItem}
-            onClose={() => setPreviewItem(null)}
-            onCopy={onCopy}
-            isCopying={activeId === previewItem._id}
-            isFavorite={favoriteIds.has(previewItem._id)}
-            onFavoriteToggle={handleFavoriteToggle}
-            isFavoritePending={
-              toggleFavoriteMutation.isPending &&
-              toggleFavoriteMutation.variables === previewItem._id
-            }
-            onDownloadRecorded={recordDownload}
-            isProUser={isProUser}
-            viewMode={viewMode}
-          />
-        )}
+          {/* Grid */}
+          {showSkeletons ? (
+            <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+              {Array.from({ length: 8 }).map((_, i) => (
+                <div
+                  key={i}
+                  className="h-[290px] animate-pulse rounded-[12px] border border-[#E2E5EC] dark:border-white/10 bg-white dark:bg-[#14141A] p-1.5"
+                >
+                  <div className="aspect-[16/10] w-full rounded-[5px] bg-[#E5E7EB] dark:bg-white/10" />
+                  <div className="mt-3 h-4 w-1/2 rounded bg-[#E5E7EB] dark:bg-white/10" />
+                  <div className="mt-2 h-3 w-full rounded bg-[#E5E7EB] dark:bg-white/10" />
+                </div>
+              ))}
+            </div>
+          ) : filtered.length === 0 ? (
+            <div className="mt-12 rounded-2xl border border-[#E2E5EC] dark:border-white/10 bg-white dark:bg-[#14141A] p-12 text-center">
+              <p className="text-[15px] font-semibold text-[#121619] dark:text-[#F2F4F8]">
+                No components found
+              </p>
+              <p className="mt-1 text-[13px] text-[#6B7280] dark:text-[#F2F4F8]/70">
+                Try adjusting your search or filter criteria.
+              </p>
+            </div>
+          ) : (
+            <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+              {filtered.map((item, index) => (
+                <ComponentCard
+                  key={item._id}
+                  item={item}
+                  isCopying={activeId === item._id}
+                  onCopy={() => onCopy(item)}
+                  onDownloadRecorded={() => recordDownload(item)}
+                  onPreview={() => setPreviewItem(item)}
+                  isFavorite={favoriteIds.has(item._id)}
+                  onFavoriteToggle={() => toggleFavoriteMutation.mutate(item._id)}
+                  isFavoritePending={toggleFavoriteMutation.isPending}
+                  isProUser={isProUser}
+                  priority={index < 8}
+                  viewMode={viewMode}
+                />
+              ))}
+            </div>
+          )}
 
-        {toastMessage && (
-          <Toast message={toastMessage} onClose={() => setToastMessage(null)} />
-        )}
+          {/* Load More Trigger */}
+          {hasNextPage && (
+            <div ref={loadMoreRef} className="mt-8 flex justify-center">
+              <button
+                type="button"
+                onClick={() => fetchNextPage()}
+                disabled={isFetchingNextPage}
+                className="rounded-full border border-[#E2E5EC] dark:border-white/15 bg-white dark:bg-[#14141A] px-6 py-2 text-[13px] font-medium text-[#121619] dark:text-[#F2F4F8] hover:border-[#5848F5] transition-colors cursor-pointer disabled:opacity-60"
+              >
+                {isFetchingNextPage ? "Loading more..." : "Load More"}
+              </button>
+            </div>
+          )}
+        </main>
       </div>
-    </>
+
+      {previewItem && (
+        <PreviewModal
+          item={previewItem}
+          onClose={() => setPreviewItem(null)}
+          onCopy={onCopy}
+          isCopying={activeId === previewItem._id}
+          isFavorite={favoriteIds.has(previewItem._id)}
+          onFavoriteToggle={(it) => toggleFavoriteMutation.mutate(it._id)}
+          isFavoritePending={toggleFavoriteMutation.isPending}
+          onDownloadRecorded={recordDownload}
+          isProUser={isProUser}
+          viewMode={viewMode}
+        />
+      )}
+
+      {toastMessage && (
+        <Toast message={toastMessage} onClose={() => setToastMessage(null)} />
+      )}
+    </div>
   );
 }
